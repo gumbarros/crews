@@ -1,0 +1,127 @@
+{
+ "summary": "GitHub push in contoso/webshop by @ada-park",
+ "attachments": [
+  {
+   "content": {
+    "type": "AdaptiveCard",
+    "body": [
+     {
+      "columns": [
+       {
+        "width": "auto",
+        "items": [
+         {
+          "size": "small",
+          "url": "https://ch-prod.asyncgw.teams.microsoft.com/urlp/v1/url/content?url=https%3a%2f%2fteams.contoso.ghe.com%2fstatic%2fimg%2fnotification-card%2fdiscussion.png",
+          "width": "16px",
+          "height": "auto",
+          "type": "Image"
+         }
+        ],
+        "verticalContentAlignment": "center",
+        "type": "Column"
+       },
+       {
+        "width": "auto",
+        "items": [
+         {
+          "isSubtle": true,
+          "size": "small",
+          "text": "Update | [contoso/webshop](https://contoso.ghe.com/contoso/webshop)",
+          "type": "TextBlock"
+         }
+        ],
+        "verticalContentAlignment": "center",
+        "spacing": "small",
+        "type": "Column"
+       }
+      ],
+      "type": "ColumnSet"
+     },
+     {
+      "columns": [
+       {
+        "width": "auto",
+        "items": [
+         {
+          "altText": "ada-park",
+          "selectAction": {
+           "url": "https://contoso.ghe.com/ada-park",
+           "type": "Action.OpenUrl"
+          },
+          "size": "small",
+          "style": "person",
+          "url": "https://ch-prod.asyncgw.teams.microsoft.com/urlp/v1/url/content?url=https%3a%2f%2fcontoso.ghe.com%2favatars%2fu%2f1234567%3ftoken%3dREDACTED",
+          "width": "20px",
+          "height": "auto",
+          "type": "Image"
+         }
+        ],
+        "type": "Column"
+       },
+       {
+        "width": "stretch",
+        "items": [
+         {
+          "size": "small",
+          "text": "[ada-park](https://contoso.ghe.com/ada-park) pushed 1 new commit to [contoso/webshop:main](https://contoso.ghe.com/contoso/webshop)",
+          "type": "TextBlock"
+         }
+        ],
+        "verticalContentAlignment": "center",
+        "spacing": "small",
+        "type": "Column"
+       }
+      ],
+      "spacing": "medium",
+      "type": "ColumnSet"
+     },
+     {
+      "gridStyle": "emphasis",
+      "columns": [
+       {
+        "width": 1
+       }
+      ],
+      "rows": [
+       {
+        "style": "emphasis",
+        "cells": [
+         {
+          "items": [
+           {
+            "size": "small",
+            "text": "[2620bc3e](https://contoso.ghe.com/contoso/webshop/commit/2620bc3e9f1d4c6b8a7e5d3c2b1a0f9e8d7c6b5a) WEB-123: type the fields of the checkout form (#100)",
+            "type": "TextBlock"
+           }
+          ],
+          "type": "TableCell"
+         }
+        ],
+        "type": "TableRow"
+       }
+      ],
+      "spacing": "small",
+      "type": "Table"
+     },
+     {
+      "actions": [
+       {
+        "title": "Comment",
+        "type": "Action.Submit"
+       }
+      ],
+      "type": "ActionSet"
+     }
+    ],
+    "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+    "version": "1.6",
+    "msTeams": {
+     "width": "full"
+    }
+   },
+   "contentType": "application/vnd.microsoft.card.adaptive"
+  }
+ ],
+ "type": "message/card"
+}

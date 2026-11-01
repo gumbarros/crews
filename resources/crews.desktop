@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Crews
+Comment=Alternative Teams client
+Exec=Crews
+Icon=crews
+Terminal=false
+Categories=Network;InstantMessaging;Office;
+StartupWMClass=Crews
+MimeType=x-scheme-handler/msteams;
+Keywords=teams;microsoft;chat;messaging;communication;

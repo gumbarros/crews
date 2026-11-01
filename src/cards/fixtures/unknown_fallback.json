@@ -1,0 +1,25 @@
+{
+ "type": "message",
+ "summary": "Approval requested",
+ "attachments": [
+  {
+   "contentType": "application/vnd.microsoft.card.adaptive",
+   "content": {
+    "type": "AdaptiveCard",
+    "version": "9.9",
+    "body": [
+     {"type": "TextBlock", "text": "Approval requested", "weight": "bolder"},
+     {"type": "Carousel", "pages": [], "fallback": {"type": "TextBlock", "text": "Open the approval to see the pages"}},
+     {"type": "Input.ChoiceSet", "id": "choice", "fallback": "drop"},
+     {"type": "Rating", "value": 4},
+     {"type": "TextBlock", "text": "Requested by Ada"}
+    ],
+    "actions": [
+     {"type": "Action.Execute", "title": "Approve", "verb": "approve"},
+     {"type": "Action.OpenUrl", "title": "Open approval", "url": "https://example.com/approvals/7"}
+    ]
+   }
+  },
+  {"contentType": "application/vnd.microsoft.card.receipt", "content": {"title": "Receipt"}}
+ ]
+}

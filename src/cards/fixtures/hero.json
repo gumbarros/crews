@@ -1,0 +1,18 @@
+{
+ "type": "message",
+ "attachments": [
+  {
+   "contentType": "application/vnd.microsoft.card.hero",
+   "content": {
+    "title": "Deployment finished",
+    "subtitle": "webshop · production",
+    "text": "Version **2026.1.3** is live.",
+    "images": [{"url": "https://ch-prod.asyncgw.teams.microsoft.com/urlp/v1/url/content?url=https%3a%2f%2fexample.com%2fdeploy.png", "alt": "Deploy"}],
+    "buttons": [
+     {"type": "openUrl", "title": "Open release", "value": "https://example.com/releases/2026.1.3"},
+     {"type": "imBack", "title": "Roll back", "value": "rollback"}
+    ]
+   }
+  }
+ ]
+}

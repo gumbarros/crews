@@ -1,0 +1,27 @@
+{
+ "type": "message",
+ "attachments": [
+  {
+   "contentType": "application/vnd.microsoft.teams.card.o365connector",
+   "content": {
+    "@type": "MessageCard",
+    "summary": "Build failed on main",
+    "themeColor": "D70000",
+    "title": "Build failed",
+    "sections": [
+     {
+      "activityTitle": "Pipeline nightly-e2e",
+      "activitySubtitle": "Triggered by schedule",
+      "activityImage": "https://ch-prod.asyncgw.teams.microsoft.com/urlp/v1/url/content?url=https%3a%2f%2fexample.com%2fci.png",
+      "facts": [{"name": "Branch", "value": "main"}, {"name": "Failed tests", "value": "3"}],
+      "text": "See [the log](https://ci.example.com/build/42/log) for details."
+     }
+    ],
+    "potentialAction": [
+     {"@type": "OpenUri", "name": "Open build", "targets": [{"os": "default", "uri": "https://ci.example.com/build/42"}]},
+     {"@type": "HttpPOST", "name": "Retry", "target": "https://ci.example.com/retry"}
+    ]
+   }
+  }
+ ]
+}

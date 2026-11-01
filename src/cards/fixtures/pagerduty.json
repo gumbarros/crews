@@ -1,0 +1,267 @@
+{
+ "attachments": [
+  {
+   "content": {
+    "type": "AdaptiveCard",
+    "body": [
+     {
+      "maxLines": 4,
+      "text": "**TRIGGERED [#12: Checkout API - error rate above 5% (incident 42) ↗ ](https://contoso.pagerduty.com/incidents/Q1ABCDEFGHIJKL?utm_campaign=channel&utm_source=msteams)**",
+      "wrap": true,
+      "type": "TextBlock"
+     },
+     {
+      "columns": [
+       {
+        "width": "5",
+        "items": [
+         {
+          "facts": [
+           {
+            "title": "Type:",
+            "value": "Base Incident"
+           },
+           {
+            "title": "Service:",
+            "value": "[Checkout API ↗ ](https://contoso.pagerduty.com/service-directory/PABC123?utm_campaign=channel&utm_source=msteams)"
+           },
+           {
+            "title": "Assignees:",
+            "value": "Ada Park"
+           }
+          ],
+          "spacing": "Padding",
+          "separator": true,
+          "type": "FactSet"
+         }
+        ],
+        "type": "Column"
+       },
+       {
+        "width": "1",
+        "items": [
+         {
+          "horizontalAlignment": "right",
+          "style": "person",
+          "url": "https://ch-prod.asyncgw.teams.microsoft.com/urlp/v1/url/content?url=https%3a%2f%2fpd-platform-plugins.s3-us-west-2.amazonaws.com%2fpd-teams-integration%2fcards%2ficons%2fMST_triggered150.png",
+          "height": "auto",
+          "type": "Image"
+         }
+        ],
+        "spacing": "Small",
+        "type": "Column"
+       }
+      ],
+      "bleed": true,
+      "type": "ColumnSet"
+     },
+     {
+      "items": [
+       {
+        "items": [
+         {
+          "text": "**Description:**\n\nCheckout API - error rate above 5% (incident 42)",
+          "wrap": true,
+          "type": "TextBlock"
+         },
+         {
+          "text": "[Open the dashboard](https://example.com/dashboards/checkout)",
+          "wrap": true,
+          "type": "TextBlock"
+         }
+        ],
+        "id": "descriptionLong",
+        "isVisible": false,
+        "type": "Container"
+       },
+       {
+        "text": "**Description:**\n\nCheckout API - error rate above 5% (incident 42)",
+        "wrap": true,
+        "id": "descriptionShort",
+        "type": "TextBlock"
+       },
+       {
+        "columns": [
+         {
+          "width": "1",
+          "items": [
+           {
+            "color": "accent",
+            "horizontalAlignment": "right",
+            "text": "Show description",
+            "wrap": true,
+            "type": "TextBlock"
+           }
+          ],
+          "verticalContentAlignment": "center",
+          "selectAction": {
+           "targetElements": [
+            "descriptionLong",
+            "descriptionShort",
+            "descriptionUp",
+            "descriptionDown"
+           ],
+           "title": "show description",
+           "type": "Action.ToggleVisibility"
+          },
+          "id": "descriptionDown",
+          "type": "Column"
+         },
+         {
+          "width": "1",
+          "items": [
+           {
+            "color": "accent",
+            "horizontalAlignment": "right",
+            "text": "Hide description",
+            "wrap": true,
+            "type": "TextBlock"
+           }
+          ],
+          "verticalContentAlignment": "center",
+          "selectAction": {
+           "targetElements": [
+            "descriptionLong",
+            "descriptionShort",
+            "descriptionUp",
+            "descriptionDown"
+           ],
+           "title": "hide description",
+           "type": "Action.ToggleVisibility"
+          },
+          "id": "descriptionUp",
+          "isVisible": false,
+          "type": "Column"
+         }
+        ],
+        "type": "ColumnSet"
+       }
+      ],
+      "type": "Container"
+     },
+     {
+      "items": [
+       {
+        "items": [
+         {
+          "size": "small",
+          "text": "TRIGGERED by Events API V2 | {{DATE(2026-01-15T09:30:00Z,SHORT)}} at {{TIME(2026-01-15T09:30:00Z)}}",
+          "type": "TextBlock"
+         }
+        ],
+        "separator": true,
+        "type": "Container"
+       }
+      ],
+      "type": "Container"
+     }
+    ],
+    "actions": [
+     {
+      "title": "Acknowledge",
+      "id": "btn_incident_acknowledge",
+      "type": "Action.Submit"
+     },
+     {
+      "title": "Resolve",
+      "type": "Action.Submit"
+     },
+     {
+      "card": {
+       "type": "AdaptiveCard",
+       "body": [
+        {
+         "isMultiline": true,
+         "placeholder": "This note will be added to incident’s timeline in PagerDuty",
+         "id": "add_note",
+         "type": "Input.Text"
+        }
+       ],
+       "actions": [
+        {
+         "title": "Confirm",
+         "type": "Action.Submit"
+        }
+       ]
+      },
+      "title": "Add Note",
+      "type": "Action.ShowCard"
+     },
+     {
+      "card": {
+       "type": "AdaptiveCard",
+       "body": [
+        {
+         "text": "All current responders with linked PagerDuty accounts will be added automatically. \n\nAdd PagerDuty app to the new meeting chat to enable incident actions. For additional help, view [integration guide ↗ ](https://support.pagerduty.com/docs/microsoft-teams)",
+         "wrap": true,
+         "id": "create_meeting",
+         "type": "TextBlock"
+        }
+       ],
+       "actions": [
+        {
+         "title": "Confirm",
+         "type": "Action.Submit"
+        }
+       ]
+      },
+      "title": "Create Meeting",
+      "type": "Action.ShowCard"
+     },
+     {
+      "title": "Create Chat",
+      "id": "btn_create_chat",
+      "type": "Action.Submit"
+     },
+     {
+      "title": "New Status Update",
+      "type": "Action.Submit"
+     },
+     {
+      "title": "Add Responders",
+      "type": "Action.Submit"
+     },
+     {
+      "title": "Escalate",
+      "type": "Action.Submit"
+     },
+     {
+      "title": "Change Priority",
+      "type": "Action.Submit"
+     },
+     {
+      "title": "Reassign",
+      "type": "Action.Submit"
+     },
+     {
+      "title": "Run Action",
+      "type": "Action.Submit"
+     },
+     {
+      "title": "Run a Workflow",
+      "type": "Action.Submit"
+     },
+     {
+      "title": "Assign Roles",
+      "type": "Action.Submit"
+     },
+     {
+      "title": "Add Task",
+      "type": "Action.Submit"
+     },
+     {
+      "title": "View Tasks",
+      "type": "Action.Submit"
+     },
+     {
+      "title": "Change Type",
+      "type": "Action.Submit"
+     }
+    ],
+    "version": "1.3"
+   },
+   "contentType": "application/vnd.microsoft.card.adaptive"
+  }
+ ],
+ "type": "message/card"
+}

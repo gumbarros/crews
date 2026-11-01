@@ -1,0 +1,306 @@
+{
+ "summary": "PR #101 opened by @ada-park: e2e: fix the flaky checkout tests",
+ "attachments": [
+  {
+   "content": {
+    "type": "AdaptiveCard",
+    "body": [
+     {
+      "items": [
+       {
+        "columns": [
+         {
+          "width": "auto",
+          "items": [
+           {
+            "url": "https://ch-prod.asyncgw.teams.microsoft.com/urlp/v1/url/content?url=https%3a%2f%2fteams.contoso.ghe.com%2fstatic%2fimg%2fnotification-card%2fpr-icon.png",
+            "height": "16px",
+            "type": "Image"
+           }
+          ],
+          "verticalContentAlignment": "center",
+          "type": "Column"
+         },
+         {
+          "width": "stretch",
+          "items": [
+           {
+            "isSubtle": true,
+            "size": "small",
+            "text": "Pull Request | [contoso/webshop #101](https://contoso.ghe.com/contoso/webshop/pull/101)",
+            "type": "TextBlock"
+           }
+          ],
+          "spacing": "small",
+          "type": "Column"
+         },
+         {
+          "width": "auto",
+          "items": [
+           {
+            "color": "good",
+            "horizontalAlignment": "right",
+            "size": "small",
+            "text": "+120",
+            "weight": "bolder",
+            "type": "TextBlock"
+           }
+          ],
+          "targetWidth": "atLeast:narrow",
+          "type": "Column"
+         },
+         {
+          "width": "auto",
+          "items": [
+           {
+            "color": "attention",
+            "horizontalAlignment": "right",
+            "size": "small",
+            "text": "-45",
+            "weight": "bolder",
+            "type": "TextBlock"
+           }
+          ],
+          "spacing": "small",
+          "targetWidth": "atLeast:narrow",
+          "type": "Column"
+         }
+        ],
+        "type": "ColumnSet"
+       },
+       {
+        "maxLines": 2,
+        "size": "medium",
+        "text": "e2e: fix the flaky checkout tests",
+        "weight": "bolder",
+        "wrap": true,
+        "type": "TextBlock"
+       },
+       {
+        "items": [
+         {
+          "maxLines": 2,
+          "size": "small",
+          "text": "**The checkout tests, fixed test-side.** These ran in a random order for the first time. The fixes cover the cart, payment and shipping suites. Where a failure was a real bug, it is filed rather than worked around.\n\n**Order dependencies the shuffle exposed**\n\n* Loo...",
+          "wrap": true,
+          "spacing": "None",
+          "type": "TextBlock"
+         }
+        ],
+        "type": "Container"
+       },
+       {
+        "text": "",
+        "isVisible": false,
+        "type": "TextBlock"
+       },
+       {
+        "columns": [
+         {
+          "width": "auto",
+          "items": [
+           {
+            "size": "small",
+            "url": "https://ch-prod.asyncgw.teams.microsoft.com/urlp/v1/url/content?url=https%3a%2f%2fteams.contoso.ghe.com%2fstatic%2fimg%2fnotification-card%2fpr-opened.png",
+            "height": "24px",
+            "type": "Image"
+           }
+          ],
+          "verticalContentAlignment": "center",
+          "spacing": "medium",
+          "type": "Column"
+         },
+         {
+          "width": "auto",
+          "items": [
+           {
+            "altText": "ada-park",
+            "selectAction": {
+             "url": "https://contoso.ghe.com/ada-park",
+             "type": "Action.OpenUrl"
+            },
+            "size": "small",
+            "style": "person",
+            "url": "https://ch-prod.asyncgw.teams.microsoft.com/urlp/v1/url/content?url=https%3a%2f%2fcontoso.ghe.com%2favatars%2fu%2f1234567%3ftoken%3dREDACTED",
+            "width": "24px",
+            "height": "auto",
+            "type": "Image"
+           }
+          ],
+          "type": "Column"
+         },
+         {
+          "width": "stretch",
+          "items": [
+           {
+            "maxLines": 1,
+            "size": "small",
+            "text": "[ada-park](https://contoso.ghe.com/ada-park) wants to merge 3  commits  from [checkout-test-fixes](https://contoso.ghe.com/contoso/webshop/tree/checkout-test-fixes) into [main](https://contoso.ghe.com/contoso/webshop/tree/main)",
+            "wrap": true,
+            "type": "TextBlock"
+           }
+          ],
+          "verticalContentAlignment": "center",
+          "spacing": "small",
+          "type": "Column"
+         }
+        ],
+        "type": "ColumnSet"
+       },
+       {
+        "columns": [
+         {
+          "width": "auto",
+          "items": [
+           {
+            "size": "small",
+            "text": "0 Reviewers",
+            "type": "TextBlock"
+           }
+          ],
+          "id": "reviewersText",
+          "type": "Column"
+         },
+         {
+          "width": "auto",
+          "items": [
+           {
+            "isSubtle": true,
+            "size": "small",
+            "text": "•",
+            "type": "TextBlock"
+           }
+          ],
+          "type": "Column"
+         },
+         {
+          "width": "auto",
+          "items": [
+           {
+            "size": "small",
+            "text": "0  Comment ",
+            "type": "TextBlock"
+           }
+          ],
+          "spacing": "small",
+          "type": "Column"
+         },
+         {
+          "width": "auto",
+          "items": [
+           {
+            "isSubtle": true,
+            "size": "small",
+            "text": "•",
+            "type": "TextBlock"
+           }
+          ],
+          "type": "Column"
+         },
+         {
+          "width": "auto",
+          "items": [
+           {
+            "size": "small",
+            "text": "4  Files  changed",
+            "type": "TextBlock"
+           }
+          ],
+          "spacing": "small",
+          "targetWidth": "atLeast:narrow",
+          "type": "Column"
+         }
+        ],
+        "spacing": "medium",
+        "type": "ColumnSet"
+       }
+      ],
+      "type": "Container"
+     },
+     {
+      "columns": [
+       {
+        "width": "auto",
+        "items": [
+         {
+          "size": "small",
+          "text": "4  Files  changed",
+          "type": "TextBlock"
+         }
+        ],
+        "spacing": "small",
+        "targetWidth": "atMost:veryNarrow",
+        "type": "Column"
+       }
+      ],
+      "type": "ColumnSet"
+     },
+     {
+      "columns": [
+       {
+        "width": "stretch",
+        "items": [
+         {
+          "size": "small",
+          "text": "[+0](https://contoso.ghe.com/contoso/webshop/pull/101)",
+          "isVisible": false,
+          "type": "TextBlock"
+         }
+        ],
+        "verticalContentAlignment": "center",
+        "spacing": "extraLarge",
+        "type": "Column"
+       }
+      ],
+      "id": "reviewersList",
+      "spacing": "medium",
+      "isVisible": false,
+      "type": "ColumnSet"
+     },
+     {
+      "items": [
+       {
+        "columns": [
+         {
+          "width": "auto",
+          "items": [
+           {
+            "actions": [
+             {
+              "url": "https://contoso.ghe.com/contoso/webshop/pull/101",
+              "title": "View pull request",
+              "tooltip": "View pull request in GitHub",
+              "type": "Action.OpenUrl"
+             },
+             {
+              "title": "Comment",
+              "type": "Action.Submit"
+             }
+            ],
+            "type": "ActionSet"
+           }
+          ],
+          "type": "Column"
+         }
+        ],
+        "spacing": "medium",
+        "type": "ColumnSet"
+       }
+      ],
+      "type": "Container"
+     }
+    ],
+    "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+    "version": "1.6",
+    "msTeams": {
+     "width": "full"
+    },
+    "metadata": {
+     "webUrl": "https://contoso.ghe.com/contoso/webshop/pull/101"
+    }
+   },
+   "contentType": "application/vnd.microsoft.card.adaptive"
+  }
+ ],
+ "type": "message/card"
+}

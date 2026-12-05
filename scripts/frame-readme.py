@@ -26,7 +26,7 @@ FONTS = "".join(
 )
 
 HERO = {"bg": "#131316", "ink": "#F4F4F6", "mute": "#A4A6B4", "glow": "rgba(91,108,240,.55)",
-        "warm": "rgba(224,83,31,.28)", "chip": "rgba(255,255,255,.07)", "edge": "rgba(255,255,255,.12)"}
+        "warm": "rgba(224,83,31,.28)", "accent": "#6A78F2", "chip": "rgba(255,255,255,.07)", "edge": "rgba(255,255,255,.12)"}
 
 # macOS draws these over the app's top bar; the screenshot holds only the app's own pixels
 WINDOW_CSS = """
@@ -66,6 +66,13 @@ def render(html, out, width, height):
     print("Framed", out.name)
 
 
+# Measured once with both apps open on the same Mac, Crews in demo mode; see the README
+def memory_row(app, kind, megabytes, label, longest=1230, width=270):
+    bar = max(6, round(width * megabytes / longest))
+    return (f'<div class="row {kind}"><span class="app">{app}</span>'
+            f'<span class="bar"><i style="width:{bar}px"></i><b>{label}</b></span></div>')
+
+
 def hero(shots, out):
     t = HERO
     icon = (ROOT / "resources" / "macos" / "icon.svg").as_uri()
@@ -76,15 +83,26 @@ def hero(shots, out):
     .name{{display:flex;align-items:center;gap:20px}}
     .name img{{width:84px;height:84px}}
     h1{{font-size:84px;line-height:1;margin:0;letter-spacing:-.03em;font-weight:700}}
-    p{{font-size:23px;line-height:1.4;color:{t['mute']};margin:26px 0 30px}}
+    p{{font-size:23px;line-height:1.4;color:{t['mute']};margin:22px 0 28px}}
     .chips{{display:flex;flex-wrap:wrap;gap:10px}}
     .chips span{{font-size:16px;padding:7px 14px;border-radius:99px;background:{t['chip']};
       box-shadow:inset 0 0 0 1px {t['edge']}}}
+    .mem{{margin:0 0 30px;width:430px}}
+    .mem h2{{font-size:23px;line-height:1.2;font-weight:700;margin:0 0 14px}}
+    .mem h2 em{{font-style:normal;color:{t['accent']}}}
+    .mem .row{{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:12px;margin-bottom:10px}}
+    .mem .app{{font-size:19px}}
+    .mem .bar{{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:700;color:{t['mute']}}}
+    .mem .bar i{{height:20px;border-radius:5px;background:rgba(255,255,255,.2)}}
+    .mem .crews i{{background:{t['accent']}}}
+    .mem .crews b{{color:{t['ink']}}}
     .stage{{position:absolute;left:560px;top:70px;perspective:1800px}}
     .stage .win{{transform:rotateY(-13deg) rotateX(3deg);transform-origin:left center}}
     """
     body = f"""<div class="text"><div class="name"><img src="{icon}"><h1>Crews</h1></div>
       <p>A native, lightweight client for Microsoft Teams, written in Rust.</p>
+      <div class="mem"><h2><em>11× less memory</em> than Teams</h2>
+        {memory_row("Crews", "crews", 110, "110 MB")}{memory_row("Teams", "teams", 1230, "1.2 GB")}</div>
       <div class="chips"><span>Native, no web view</span><span>Keyboard first</span>
       <span>Eight themes</span></div></div>
       <div class="stage">{window(shots / "chat.png", 900)}</div>"""

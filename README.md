@@ -74,6 +74,22 @@ Crews keeps everything from outside your organization out: chats with people of 
 
 <sub>The screenshots show the demo build with a made-up organization; see [Demo mode](#demo-mode).</sub>
 
+## Install
+
+### macOS
+
+Download `Crews-<version>-macos-universal.zip` from the [latest release](https://github.com/jnavb/crews/releases/latest) (Apple silicon and Intel, macOS 12 or later), unzip it and move `Crews.app` to Applications.
+
+The app isn't notarized by Apple, so the first launch is blocked. Allow it in System Settings › Privacy & Security › *Open Anyway*, or clear the quarantine flag once:
+
+```
+xattr -dr com.apple.quarantine /Applications/Crews.app
+```
+
+### Linux
+
+There are no prebuilt Linux packages yet: build from source or with Nix, below.
+
 ## Build and run
 Crews needs the nightly toolchain (`Cargo.toml` uses the `codegen-backend` feature).
 

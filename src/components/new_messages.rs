@@ -2,7 +2,7 @@ use iced::widget::{container, space, stack, text};
 use iced::{Border, Element, Font, Length, font, padding};
 
 use crate::widgets::click_area::click_area;
-use crate::{Message, style::Theme};
+use crate::{Message, style, style::Theme};
 
 // Lays a "new messages" pill over the bottom of a conversation, for messages that arrived while I
 // was scrolled up; a click goes to them. The stack is there either way, so the list keeps its
@@ -23,7 +23,7 @@ pub fn c_new_messages_below<'a>(
         click_area(
             container(text(label).size(12).color(theme.colors.foreground).font(Font {
                 weight: font::Weight::Bold,
-                ..Default::default()
+                ..style::FONT
             }))
             .padding(padding::vertical(5).horizontal(12))
             .style(|_| container::Style {

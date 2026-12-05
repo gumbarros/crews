@@ -64,7 +64,7 @@ pub fn c_meeting_banner<'a>(
             .height(16),
         text(title.to_string()).size(13).font(Font {
             weight: font::Weight::Bold,
-            ..Default::default()
+            ..style::FONT
         }),
         text(when).size(13).color(theme.colors.demo_text),
     ]
@@ -95,7 +95,7 @@ pub fn c_meeting_banner<'a>(
             click_area(
                 container(text("Join").size(12).color(theme.colors.foreground).font(Font {
                     weight: font::Weight::Bold,
-                    ..Default::default()
+                    ..style::FONT
                 }))
                 .padding(padding::vertical(4).horizontal(12))
                 .style(|_| container::Style {

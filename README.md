@@ -1,8 +1,75 @@
-# Crews
+<p align="center">
+  <img src="docs/readme/hero.png" alt="Crews: a native, lightweight client for Microsoft Teams, written in Rust">
+</p>
+
+<p align="center">
+  <img alt="macOS and Linux" src="https://img.shields.io/badge/macOS%20%7C%20Linux-supported-2EC4B6">
+  <img alt="License MPL-2.0" src="https://img.shields.io/badge/license-MPL--2.0-8892A6">
+</p>
+
 Crews is a native, lightweight, unofficial client for Microsoft Teams, written in Rust with [iced](https://iced.rs).
 It only works with accounts that are part of an organization, such as school or work accounts.
 
 Crews keeps everything from outside your organization out: chats with people of other tenants, guests from elsewhere, and shared channels hosted by others. If other organizations count as colleagues, like the rest of a corporate group, add their domains in Settings (⌘,) › Organization.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+<img src="docs/readme/chat.png" alt="A group chat in Crews with a code block, a chart image, a reply and reactions">
+
+**Chats that feel native**<br>Code blocks, replies, mentions, reactions and images, drawn by the GPU instead of a web view.
+
+</td>
+<td width="50%" valign="top">
+
+<img src="docs/readme/quick-switcher.png" alt="The quick switcher open over a chat, listing chats and channels that match “re”">
+
+**Everything is a keystroke away**<br><kbd>⌘K</kbd> jumps to any chat, channel or person. Give the ones you use most a short alias.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+<img src="docs/readme/channel.png" alt="A channel with a pull request card and a release checklist thread">
+
+**Teams, channels and cards**<br>Threaded channel posts, with Adaptive Cards from GitHub, Jira and other bots rendered natively.
+
+</td>
+<td width="50%" valign="top">
+
+<img src="docs/readme/activity.png" alt="The activity feed with mentions and a reaction">
+
+**Activity**<br>Mentions and reactions to your messages, opened in place.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+<img src="docs/readme/settings.png" alt="The settings panel with themes, accents, zoom, notifications and organization">
+
+**Make it yours**<br>Eight themes, seven accents and zoom. Add other organizations' domains to count them as colleagues; everyone else stays out.
+
+</td>
+<td width="50%" valign="top">
+
+<img src="docs/readme/shortcuts.png" alt="The keyboard shortcuts overlay">
+
+**Keyboard first**<br>Navigation, formatting and every action have shortcuts. <kbd>⌘/</kbd> lists them.
+
+</td>
+</tr>
+</table>
+
+<details>
+<summary><b>All eight themes</b></summary>
+<br>
+<img src="docs/readme/themes.png" alt="The same chat in the Crews Dark, Graphite, Midnight, Nord, Ember, High Contrast, Paper and Sand themes">
+</details>
+
+<sub>The screenshots show the demo build with a made-up organization; see [Demo mode](#demo-mode).</sub>
 
 ## Build and run
 Crews needs the nightly toolchain (`Cargo.toml` uses the `codegen-backend` feature).
@@ -44,16 +111,30 @@ pkgs = import nixpkgs {
 
 Without flakes, `import ./.` gives the same overlay.
 
+## Demo mode
+
+The `demo` feature builds Crews signed in to a made-up organization, with no account and no connection to Microsoft. It's for trying the app, working on the UI offline, and the screenshots above.
+
+```
+cargo +nightly run --features demo
+```
+
+The organization, its people, chats, channels and a meeting are described in `demo/org.json`; times there count back from launch, so it always looks current. The demo keeps its own cache and settings folders (`local.crews-demo`), emptied at every start, so it never touches a real account's. `demo/make_images.py` draws the avatars and pictures.
+
+`scripts/shoot-readme.sh` rebuilds every image in `docs/readme/`: the demo walks through a list of scenes (`src/demo/shoot.rs`), saves what the window shows, and `scripts/frame-readme.py` frames the shots with headless Google Chrome. It runs on macOS; keep the mouse away from the window while it does.
+
+## Limitations
+
+Crews is an unofficial client built on the APIs the Teams apps use, and it doesn't cover everything Teams does. Some features are missing, and others may break when Microsoft changes those APIs.
+
+- **Calls and video calls** aren't supported. The call buttons and meeting reminders open the call or meeting in Teams.
+
 ## Attribution
 
 - Crews uses icons from [Lucide](https://lucide.dev/). Lucide is licensed under the ISC license.
 - Crews bundles the [Inter](https://github.com/rsms/inter) typeface (renamed CrewsInter), licensed under the SIL Open Font License 1.1; see `resources/OFL.txt`.
 - Crews uses emoji keywords from [emojilib](https://github.com/muan/emojilib). Emojilib is licensed under the MIT license.
 - The ferris icon used is made by [Karen Rustad Tölva](https://rustacean.net/), dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
-
-## Acknowledgments
-
-Thanks to [Brian Stadnicki](https://github.com/BrianStadnicki/opercom-web-app) and Opercom for helping in figuring out some of the API, especially regarding activities, and to [Eion Robb](https://github.com/EionRobb/purple-teams) and Purple Teams for clearing up a lot about how authentication works.
 
 ## License
 

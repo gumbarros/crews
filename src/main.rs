@@ -1,4 +1,6 @@
 mod aliases;
+// The demo build answers from a made-up organization instead of Microsoft's services
+#[cfg_attr(feature = "demo", path = "demo/api.rs")]
 mod api;
 mod api_types;
 mod attachments;
@@ -13,6 +15,8 @@ mod channel_history;
 use channel_history::OlderFailed;
 mod chat_list;
 mod components;
+#[cfg(feature = "demo")]
+mod demo;
 mod message_kind;
 mod notifications;
 mod org_boundary;
@@ -437,6 +441,10 @@ pub enum Message {
     GotWSMessage(WebsocketMessage),
     GotWSPresences(Presences),
     TypingTimeoutFinished(String, String),
+
+    // Screenshots of the demo build
+    #[cfg(feature = "demo")]
+    Demo(demo::shoot::Event),
 
     // Other
     DoNothing(()),
@@ -1769,6 +1777,9 @@ impl Counter {
                 } else {
                     Task::none()
                 },
+                // The demo has no websocket to bring presences
+                #[cfg(feature = "demo")]
+                Task::batch([Task::done(Message::GotWSPresences(demo::presences())), demo::shoot::start()]),
             ]),
         )
     }
@@ -6036,6 +6047,8 @@ impl Counter {
             }
 
             // Other
+            #[cfg(feature = "demo")]
+            Message::Demo(event) => demo::shoot::update(event),
             Message::DoNothing(_) => Task::none(),
             Message::Join => {
                 println!("Join message called!");
@@ -6056,7 +6069,8 @@ impl Counter {
             tenant: self.tenant.clone(),
         };
 
-        if self.is_authorized {
+        // The demo build has no server to connect to
+        if self.is_authorized && !cfg!(feature = "demo") {
             subscriptions.push(Subscription::run_with(data, websocket_builder).map(
                 |response_type| match response_type {
                     WebsocketResponse::Connected(info) => Message::WSConnected(info),
@@ -6066,6 +6080,8 @@ impl Counter {
                     WebsocketResponse::Other(_value) => Message::DoNothing(()),
                 },
             ));
+        }
+        if self.is_authorized {
             subscriptions.push(Subscription::run(notifications::clicks).map(Message::NotificationClicked));
             // Moves the banner's countdown along and refreshes the calendar when it's due
             subscriptions.push(iced::time::every(Duration::from_secs(30)).map(|_| Message::CalendarTick));
@@ -6118,7 +6134,10 @@ impl Counter {
 }
 
 pub fn main() -> iced::Result {
+    #[cfg(not(feature = "demo"))]
     utils::migrate_legacy_dirs();
+    #[cfg(feature = "demo")]
+    demo::prepare();
     iced::application(Counter::new, Counter::update, Counter::view)
         .window(window::Settings {
             size: Size {

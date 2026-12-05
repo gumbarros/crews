@@ -1,0 +1,306 @@
+{
+ "summary": "PR #482 opened by @mara-reyes: websocket: reconnect with exponential backoff",
+ "attachments": [
+  {
+   "content": {
+    "type": "AdaptiveCard",
+    "body": [
+     {
+      "items": [
+       {
+        "columns": [
+         {
+          "width": "auto",
+          "items": [
+           {
+            "url": "https://ch-prod.asyncgw.teams.microsoft.com/urlp/v1/url/content?url=https%3a%2f%2fteams.github.example%2fstatic%2fimg%2fnotification-card%2fpr-icon.png",
+            "height": "16px",
+            "type": "Image"
+           }
+          ],
+          "verticalContentAlignment": "center",
+          "type": "Column"
+         },
+         {
+          "width": "stretch",
+          "items": [
+           {
+            "isSubtle": true,
+            "size": "small",
+            "text": "Pull Request | [halyard/relay #482](https://github.example/halyard/relay/pull/482)",
+            "type": "TextBlock"
+           }
+          ],
+          "spacing": "small",
+          "type": "Column"
+         },
+         {
+          "width": "auto",
+          "items": [
+           {
+            "color": "good",
+            "horizontalAlignment": "right",
+            "size": "small",
+            "text": "+86",
+            "weight": "bolder",
+            "type": "TextBlock"
+           }
+          ],
+          "targetWidth": "atLeast:narrow",
+          "type": "Column"
+         },
+         {
+          "width": "auto",
+          "items": [
+           {
+            "color": "attention",
+            "horizontalAlignment": "right",
+            "size": "small",
+            "text": "-31",
+            "weight": "bolder",
+            "type": "TextBlock"
+           }
+          ],
+          "spacing": "small",
+          "targetWidth": "atLeast:narrow",
+          "type": "Column"
+         }
+        ],
+        "type": "ColumnSet"
+       },
+       {
+        "maxLines": 2,
+        "size": "medium",
+        "text": "websocket: reconnect with exponential backoff",
+        "weight": "bolder",
+        "wrap": true,
+        "type": "TextBlock"
+       },
+       {
+        "items": [
+         {
+          "maxLines": 2,
+          "size": "small",
+          "text": "**Reconnects without hammering the gateway.** After a network drop the socket now waits 250 ms, doubling up to 30 s with 20% jitter, instead of retrying in a tight loop.\n\n* Backoff resets after a minute of healthy connection\n* Presence and typing resubscribe after reconnecting",
+          "wrap": true,
+          "spacing": "None",
+          "type": "TextBlock"
+         }
+        ],
+        "type": "Container"
+       },
+       {
+        "text": "",
+        "isVisible": false,
+        "type": "TextBlock"
+       },
+       {
+        "columns": [
+         {
+          "width": "auto",
+          "items": [
+           {
+            "size": "small",
+            "url": "https://ch-prod.asyncgw.teams.microsoft.com/urlp/v1/url/content?url=https%3a%2f%2fteams.github.example%2fstatic%2fimg%2fnotification-card%2fpr-opened.png",
+            "height": "24px",
+            "type": "Image"
+           }
+          ],
+          "verticalContentAlignment": "center",
+          "spacing": "medium",
+          "type": "Column"
+         },
+         {
+          "width": "auto",
+          "items": [
+           {
+            "altText": "mara-reyes",
+            "selectAction": {
+             "url": "https://github.example/mara-reyes",
+             "type": "Action.OpenUrl"
+            },
+            "size": "small",
+            "style": "person",
+            "url": "https://ch-prod.asyncgw.teams.microsoft.com/urlp/v1/url/content?url=https%3a%2f%2fgithub.example%2favatars%2fu%2f1234567%3ftoken%3dREDACTED",
+            "width": "24px",
+            "height": "auto",
+            "type": "Image"
+           }
+          ],
+          "type": "Column"
+         },
+         {
+          "width": "stretch",
+          "items": [
+           {
+            "maxLines": 1,
+            "size": "small",
+            "text": "[mara-reyes](https://github.example/mara-reyes) wants to merge 3  commits  from [reconnect-backoff](https://github.example/halyard/relay/tree/reconnect-backoff) into [main](https://github.example/halyard/relay/tree/main)",
+            "wrap": true,
+            "type": "TextBlock"
+           }
+          ],
+          "verticalContentAlignment": "center",
+          "spacing": "small",
+          "type": "Column"
+         }
+        ],
+        "type": "ColumnSet"
+       },
+       {
+        "columns": [
+         {
+          "width": "auto",
+          "items": [
+           {
+            "size": "small",
+            "text": "1 Reviewer",
+            "type": "TextBlock"
+           }
+          ],
+          "id": "reviewersText",
+          "type": "Column"
+         },
+         {
+          "width": "auto",
+          "items": [
+           {
+            "isSubtle": true,
+            "size": "small",
+            "text": "•",
+            "type": "TextBlock"
+           }
+          ],
+          "type": "Column"
+         },
+         {
+          "width": "auto",
+          "items": [
+           {
+            "size": "small",
+            "text": "2  Comments ",
+            "type": "TextBlock"
+           }
+          ],
+          "spacing": "small",
+          "type": "Column"
+         },
+         {
+          "width": "auto",
+          "items": [
+           {
+            "isSubtle": true,
+            "size": "small",
+            "text": "•",
+            "type": "TextBlock"
+           }
+          ],
+          "type": "Column"
+         },
+         {
+          "width": "auto",
+          "items": [
+           {
+            "size": "small",
+            "text": "5  Files  changed",
+            "type": "TextBlock"
+           }
+          ],
+          "spacing": "small",
+          "targetWidth": "atLeast:narrow",
+          "type": "Column"
+         }
+        ],
+        "spacing": "medium",
+        "type": "ColumnSet"
+       }
+      ],
+      "type": "Container"
+     },
+     {
+      "columns": [
+       {
+        "width": "auto",
+        "items": [
+         {
+          "size": "small",
+          "text": "5  Files  changed",
+          "type": "TextBlock"
+         }
+        ],
+        "spacing": "small",
+        "targetWidth": "atMost:veryNarrow",
+        "type": "Column"
+       }
+      ],
+      "type": "ColumnSet"
+     },
+     {
+      "columns": [
+       {
+        "width": "stretch",
+        "items": [
+         {
+          "size": "small",
+          "text": "[+0](https://github.example/halyard/relay/pull/482)",
+          "isVisible": false,
+          "type": "TextBlock"
+         }
+        ],
+        "verticalContentAlignment": "center",
+        "spacing": "extraLarge",
+        "type": "Column"
+       }
+      ],
+      "id": "reviewersList",
+      "spacing": "medium",
+      "isVisible": false,
+      "type": "ColumnSet"
+     },
+     {
+      "items": [
+       {
+        "columns": [
+         {
+          "width": "auto",
+          "items": [
+           {
+            "actions": [
+             {
+              "url": "https://github.example/halyard/relay/pull/482",
+              "title": "View pull request",
+              "tooltip": "View pull request in GitHub",
+              "type": "Action.OpenUrl"
+             },
+             {
+              "title": "Comment",
+              "type": "Action.Submit"
+             }
+            ],
+            "type": "ActionSet"
+           }
+          ],
+          "type": "Column"
+         }
+        ],
+        "spacing": "medium",
+        "type": "ColumnSet"
+       }
+      ],
+      "type": "Container"
+     }
+    ],
+    "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+    "version": "1.6",
+    "msTeams": {
+     "width": "full"
+    },
+    "metadata": {
+     "webUrl": "https://github.example/halyard/relay/pull/482"
+    }
+   },
+   "contentType": "application/vnd.microsoft.card.adaptive"
+  }
+ ],
+ "type": "message/card"
+}

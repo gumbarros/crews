@@ -216,7 +216,7 @@ pub fn c_chat_message<'a>(
     if let Some(properties) = &message.properties {
         let bold = Font {
             weight: font::Weight::Bold,
-            ..Font::default()
+            ..style::FONT
         };
         if let Some(subject) = properties.subject.as_deref().map(str::trim)
             && !subject.is_empty()

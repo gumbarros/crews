@@ -27,9 +27,10 @@ pub fn truncate_name(name: String, max_length: usize) -> String {
 }
 
 // ~/Library/Caches/local.crews and ~/Library/Application Support/local.crews on macOS.
-// crews-login builds the same path itself, keep the two in sync.
+// crews-login builds the same path itself, keep the two in sync. The demo build has folders of its
+// own, so it never reads or overwrites a real account's.
 pub fn project_dirs() -> Option<ProjectDirs> {
-    ProjectDirs::from("", "local", "crews")
+    ProjectDirs::from("", "local", if cfg!(feature = "demo") { "crews-demo" } else { "crews" })
 }
 
 // Moves the folders from when the app was called Squads, once. Rename never overwrites:

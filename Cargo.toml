@@ -60,6 +60,10 @@ package = "image"
 version = "0.24"
 features = ["gif"]
 
+[features]
+# Signed in to a made-up organization from demo/, with no network access to Microsoft. See src/demo/mod.rs.
+demo = []
+
 [[bin]]
 name = "Crews"
 path = "src/main.rs"

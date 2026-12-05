@@ -3,7 +3,7 @@
 // model drawn natively. Whatever can't be drawn degrades to the card's text, never to raw JSON.
 
 mod adaptive;
-mod envelope;
+pub(crate) mod envelope;
 mod host_style;
 mod legacy;
 mod markdown;

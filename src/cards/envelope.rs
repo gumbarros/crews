@@ -86,7 +86,8 @@ pub fn decode(content: &str) -> Result<Activity, CardError> {
     })
 }
 
-#[cfg(test)]
+// The content of a card message, for tests and the demo
+#[cfg(any(test, feature = "demo"))]
 pub fn encode(activity: &Value) -> String {
     format!(
         r#"<URIObject type="SWIFT.1" url_thumbnail="x"><Title>Card</Title><Swift b64="{}"/></URIObject>"#,

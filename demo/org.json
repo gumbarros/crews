@@ -1,0 +1,556 @@
+{
+  "_comment": "Sample organization for the demo build (cargo +nightly run --features demo). Everyone and everything here is made up. Times are minutes before launch ('ago'), so the screens always look current. In text, @{id} becomes a mention, {image:file.png} an inline image from demo/images, and messages are newest last. The activity feed is derived: mentions of me and reactions to my messages.",
+  "company": "Halyard",
+  "domain": "halyard.example",
+  "me": "sam",
+  "people": [
+    {
+      "id": "sam",
+      "name": "Sam Ortega",
+      "title": "Software engineer",
+      "presence": "Available"
+    },
+    {
+      "id": "mara",
+      "name": "Mara Reyes",
+      "title": "Staff engineer",
+      "presence": "Available"
+    },
+    {
+      "id": "jon",
+      "name": "Jon Lindqvist",
+      "title": "Release manager",
+      "presence": "Busy"
+    },
+    {
+      "id": "aiko",
+      "name": "Aiko Sato",
+      "title": "Product designer",
+      "presence": "Available"
+    },
+    {
+      "id": "dev",
+      "name": "Dev Kumar",
+      "title": "Backend engineer",
+      "presence": "Away"
+    },
+    {
+      "id": "nia",
+      "name": "Nia Okafor",
+      "title": "Design lead",
+      "presence": "Busy"
+    },
+    {
+      "id": "tomas",
+      "name": "Tomás Ferreira",
+      "title": "Site reliability",
+      "presence": "Available"
+    },
+    {
+      "id": "priya",
+      "name": "Priya Nair",
+      "title": "Engineering manager",
+      "presence": "Busy"
+    },
+    {
+      "id": "lena",
+      "name": "Lena Hoffmann",
+      "title": "Quality engineer",
+      "presence": "Available"
+    },
+    {
+      "id": "kofi",
+      "name": "Kofi Mensah",
+      "title": "Mobile engineer",
+      "presence": "Offline"
+    },
+    {
+      "id": "elif",
+      "name": "Elif Demir",
+      "title": "Data engineer",
+      "presence": "Away"
+    },
+    {
+      "id": "ben",
+      "name": "Ben Carter",
+      "title": "Customer support",
+      "presence": "OutOfOffice"
+    }
+  ],
+  "chats": [
+    {
+      "key": "release",
+      "title": "Release crew",
+      "members": [
+        "sam",
+        "jon",
+        "mara",
+        "tomas",
+        "lena"
+      ],
+      "messages": [
+        {
+          "from": "jon",
+          "ago": 52,
+          "html": "<p>Morning! Plan for today: cut <strong>0.9</strong> after lunch, roll out to the beta ring at 16:00.</p>",
+          "reactions": {
+            "like": [
+              "mara",
+              "tomas",
+              "lena"
+            ]
+          }
+        },
+        {
+          "from": "lena",
+          "ago": 47,
+          "html": "<p>Regression suite is green on macOS and Linux. Windows is still running, ETA 20 min.</p>"
+        },
+        {
+          "from": "mara",
+          "ago": 31,
+          "html": "<p>One more for the release: the websocket now reconnects with backoff instead of hammering the gateway.</p><pre><code>let delay = Backoff::exponential(250.ms())\n    .max(30.s())\n    .jitter(0.2);\nsocket.reconnect_with(delay).await?;</code></pre>",
+          "reactions": {
+            "launch": [
+              "jon",
+              "tomas"
+            ],
+            "1f440_eyes": [
+              "lena"
+            ]
+          }
+        },
+        {
+          "from": "tomas",
+          "ago": 24,
+          "html": "<p>Nice. Dashboards look calm since it hit staging:</p><p>{image:latency.png}</p>",
+          "reactions": {
+            "fire": [
+              "mara",
+              "sam",
+              "jon"
+            ]
+          }
+        },
+        {
+          "from": "jon",
+          "ago": 9,
+          "html": "<p>@{sam} can you give the changelog a last read before I tag?</p>"
+        },
+        {
+          "from": "sam",
+          "ago": 6,
+          "reply_to": 4,
+          "html": "<p>On it. Moving the reconnect fix to the top, it's the one people will notice.</p>",
+          "reactions": {
+            "like": [
+              "jon"
+            ]
+          }
+        },
+        {
+          "from": "mara",
+          "ago": 2,
+          "html": "<p>Thanks both! I'll be around if anything shows up in the beta ring.</p>",
+          "reactions": {
+            "heart": [
+              "sam",
+              "lena"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "aiko",
+      "members": [
+        "sam",
+        "aiko"
+      ],
+      "unread": true,
+      "messages": [
+        {
+          "from": "aiko",
+          "ago": 75,
+          "html": "<p>New empty states for the activity feed are in Figma 🎨</p>"
+        },
+        {
+          "from": "sam",
+          "ago": 70,
+          "html": "<p>Love the illustrations. Can the \"All caught up\" one be a bit smaller on narrow windows?</p>"
+        },
+        {
+          "from": "aiko",
+          "ago": 4,
+          "html": "<p>Done, it scales down below 600 px now. Lunch at 1?</p>"
+        }
+      ]
+    },
+    {
+      "key": "design",
+      "title": "Design crit",
+      "members": [
+        "sam",
+        "nia",
+        "aiko",
+        "kofi"
+      ],
+      "unread": true,
+      "messages": [
+        {
+          "from": "nia",
+          "ago": 140,
+          "html": "<p>Agenda for Thursday: sidebar density, the new composer toolbar, dark theme contrast.</p>"
+        },
+        {
+          "from": "kofi",
+          "ago": 35,
+          "html": "<p>I'll bring the mobile composer for comparison 📱</p>"
+        },
+        {
+          "from": "nia",
+          "ago": 12,
+          "html": "<p>Perfect. @{sam} can you bring the new sidebar numbers before then?</p>"
+        }
+      ]
+    },
+    {
+      "key": "priya",
+      "members": [
+        "sam",
+        "priya"
+      ],
+      "messages": [
+        {
+          "from": "priya",
+          "ago": 190,
+          "html": "<p>Quick one: are you OK presenting the release at Friday's demo?</p>"
+        },
+        {
+          "from": "sam",
+          "ago": 182,
+          "html": "<p>Sure, 10 minutes is plenty.</p>",
+          "reactions": {
+            "like": [
+              "priya"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "tomas",
+      "members": [
+        "sam",
+        "tomas"
+      ],
+      "messages": [
+        {
+          "from": "tomas",
+          "ago": 260,
+          "html": "<p>The staging cluster is back. Disk filled up with old traces again.</p>"
+        },
+        {
+          "from": "sam",
+          "ago": 255,
+          "html": "<p>Should we cap retention at 7 days?</p>"
+        },
+        {
+          "from": "tomas",
+          "ago": 250,
+          "html": "<p>Already did ✅</p>"
+        }
+      ]
+    },
+    {
+      "key": "dev",
+      "members": [
+        "sam",
+        "dev"
+      ],
+      "messages": [
+        {
+          "from": "dev",
+          "ago": 420,
+          "html": "<p>Pushed the pagination fix for search, the second page no longer repeats results.</p>"
+        },
+        {
+          "from": "sam",
+          "ago": 410,
+          "html": "<p>👍</p>"
+        }
+      ]
+    },
+    {
+      "key": "coffee",
+      "title": "Coffee ☕",
+      "members": [
+        "sam",
+        "elif",
+        "ben",
+        "lena",
+        "dev"
+      ],
+      "messages": [
+        {
+          "from": "elif",
+          "ago": 600,
+          "html": "<p>New grinder in the kitchen on the 3rd floor!</p>",
+          "reactions": {
+            "coffee": [
+              "ben",
+              "lena",
+              "dev"
+            ]
+          }
+        },
+        {
+          "from": "ben",
+          "ago": 590,
+          "html": "<p>Finally. I'm out until Monday, save me some beans.</p>"
+        }
+      ]
+    },
+    {
+      "key": "elif",
+      "members": [
+        "sam",
+        "elif"
+      ],
+      "messages": [
+        {
+          "from": "elif",
+          "ago": 1500,
+          "html": "<p>The usage export is ready, want me to add the weekly numbers?</p>"
+        },
+        {
+          "from": "sam",
+          "ago": 1490,
+          "html": "<p>Yes please, thanks!</p>"
+        }
+      ]
+    },
+    {
+      "key": "mara",
+      "members": [
+        "sam",
+        "mara"
+      ],
+      "messages": [
+        {
+          "from": "mara",
+          "ago": 2900,
+          "html": "<p>Pairing tomorrow on the image cache?</p>"
+        },
+        {
+          "from": "sam",
+          "ago": 2890,
+          "html": "<p>Yes, 10:00 works.</p>"
+        }
+      ]
+    }
+  ],
+  "teams": [
+    {
+      "key": "platform",
+      "name": "Platform",
+      "channels": [
+        {
+          "key": "general",
+          "name": "General",
+          "threads": [
+            {
+              "messages": [
+                {
+                  "from": "priya",
+                  "ago": 1440,
+                  "html": "<p>Welcome to the team, @{lena}! 🎉</p>",
+                  "reactions": {
+                    "1f389_partypopper": [
+                      "mara",
+                      "jon",
+                      "tomas",
+                      "sam",
+                      "dev"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "releases",
+          "name": "Releases",
+          "threads": [
+            {
+              "subject": "Crews 0.8 is out",
+              "messages": [
+                {
+                  "from": "jon",
+                  "ago": 10080,
+                  "html": "<p>0.8 is rolling out: emoji picker, faster startup and the new Sand theme.</p>",
+                  "reactions": {
+                    "launch": [
+                      "mara",
+                      "sam",
+                      "aiko"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "card": "pull_request.json",
+              "messages": [
+                {
+                  "from": "github",
+                  "ago": 120
+                },
+                {
+                  "from": "lena",
+                  "ago": 95,
+                  "html": "<p>Tested on all three platforms, approving.</p>"
+                },
+                {
+                  "from": "mara",
+                  "ago": 90,
+                  "html": "<p>Merged, thanks for the quick review!</p>",
+                  "reactions": {
+                    "like": [
+                      "lena",
+                      "jon"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "subject": "0.9 release checklist",
+              "messages": [
+                {
+                  "from": "jon",
+                  "ago": 55,
+                  "html": "<p>Checklist for today's release:</p><ul><li>Changelog reviewed</li><li>Signed macOS build</li><li>Nix flake bumped</li><li>Beta ring at 16:00</li></ul>",
+                  "reactions": {
+                    "like": [
+                      "mara",
+                      "lena"
+                    ]
+                  }
+                },
+                {
+                  "from": "tomas",
+                  "ago": 40,
+                  "html": "<p>Flake is bumped, hashes updated.</p>"
+                },
+                {
+                  "from": "sam",
+                  "ago": 5,
+                  "html": "<p>Changelog is reviewed, good to go from my side 🚀</p>",
+                  "reactions": {
+                    "heart": [
+                      "jon"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "incidents",
+          "name": "Incidents",
+          "threads": [
+            {
+              "subject": "Resolved: slow image loading",
+              "messages": [
+                {
+                  "from": "tomas",
+                  "ago": 3000,
+                  "html": "<p>Root cause was an expired CDN certificate. Renewed and added an alert 30 days before expiry.</p>",
+                  "reactions": {
+                    "clap": [
+                      "priya",
+                      "mara"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "design",
+      "name": "Design",
+      "channels": [
+        {
+          "key": "general",
+          "name": "General",
+          "threads": [
+            {
+              "messages": [
+                {
+                  "from": "nia",
+                  "ago": 2000,
+                  "html": "<p>Icon set v2 is in the library.</p>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "critique",
+          "name": "Critique",
+          "threads": [
+            {
+              "subject": "Composer toolbar",
+              "messages": [
+                {
+                  "from": "aiko",
+                  "ago": 300,
+                  "html": "<p>Two options for the formatting toolbar, votes welcome.</p>"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "halyard",
+      "name": "Halyard",
+      "channels": [
+        {
+          "key": "general",
+          "name": "General",
+          "threads": [
+            {
+              "subject": "Office closed on Friday",
+              "messages": [
+                {
+                  "from": "priya",
+                  "ago": 4000,
+                  "html": "<p>Reminder: the office is closed this Friday for the building's maintenance.</p>"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "meeting": {
+    "subject": "Relay design review",
+    "in_minutes": 4,
+    "length_minutes": 30
+  },
+  "bots": [
+    {
+      "id": "github",
+      "name": "GitHub"
+    }
+  ]
+}

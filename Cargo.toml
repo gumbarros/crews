@@ -4,8 +4,12 @@ cargo-features = ["codegen-backend"]
 name = "crews"
 version = "0.7.0"
 edition = "2024"
-description = "Native, lightweight, unofficial client for Microsoft Teams"
+description = "Native, lightweight, unofficial desktop client for Microsoft Teams, written in Rust and iced"
 license = "MPL-2.0"
+repository = "https://github.com/jnavb/crews"
+readme = "README.md"
+keywords = ["microsoft-teams", "teams", "chat", "client", "iced"]
+categories = ["gui", "network-programming"]
 default-run = "Crews"
 
 [profile.dev]

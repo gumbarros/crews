@@ -7,8 +7,11 @@
   <img alt="License MPL-2.0" src="https://img.shields.io/badge/license-MPL--2.0-8892A6">
 </p>
 
-Crews is a native, lightweight, unofficial client for Microsoft Teams, written in Rust with [iced](https://iced.rs).
-It only works with accounts that are part of an organization, such as school or work accounts.
+Crews is a native, lightweight, open-source desktop client for Microsoft Teams on macOS and Linux, written in Rust with [iced](https://iced.rs).
+It's an unofficial alternative to the Teams app: the chat UI is drawn by the GPU instead of an Electron or web view, and it's keyboard-first, with a Slack-style <kbd>⌘K</kbd> quick switcher and a shortcut for every action.
+It only works with accounts that are part of an organization, such as school or work (Microsoft 365) accounts.
+
+**Features:** 1:1 and group chats · teams, channels and threads · replies, mentions and reactions · images and code blocks · Adaptive Cards from bots (GitHub, Jira…) · activity feed · notifications · eight themes.
 
 Crews keeps everything from outside your organization out: chats with people of other tenants, guests from elsewhere, and shared channels hosted by others. If other organizations count as colleagues, like the rest of a corporate group, add their domains in Settings (⌘,) › Organization.
 

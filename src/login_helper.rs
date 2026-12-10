@@ -34,9 +34,11 @@ pub async fn sign_in() -> Result<(), SignInFailure> {
     }
 }
 
-// Next to the app's own binary: Crews.app/Contents/MacOS, or target/<profile> in a dev build
+// Next to the app's own binary: Crews.app/Contents/MacOS, or target/<profile> in a dev build.
+// On Windows the helper is crews-login.exe.
 fn helper_path() -> PathBuf {
+    let name = format!("crews-login{}", std::env::consts::EXE_SUFFIX);
     std::env::current_exe()
-        .map(|exe| exe.with_file_name("crews-login"))
-        .unwrap_or_else(|_| PathBuf::from("crews-login"))
+        .map(|exe| exe.with_file_name(&name))
+        .unwrap_or_else(|_| PathBuf::from(&name))
 }

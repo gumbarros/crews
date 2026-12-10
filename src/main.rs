@@ -1,3 +1,5 @@
+// Release builds on Windows run without a console window
+#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 mod aliases;
 // The demo build answers from a made-up organization instead of Microsoft's services
 #[cfg_attr(feature = "demo", path = "demo/api.rs")]

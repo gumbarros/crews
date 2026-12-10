@@ -1,3 +1,5 @@
+// Release builds on Windows run without a console window
+#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 // Interactive (authorization-code + PKCE) login helper for Crews.
 //
 // The OAuth device-code flow is blocked by many organizations' Conditional Access policies.

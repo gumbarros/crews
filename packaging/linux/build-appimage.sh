@@ -21,7 +21,10 @@ cp "$ROOT/resources/crews.desktop" "$APPDIR/crews.desktop"
 cp "$ROOT/resources/crews.desktop" "$APPDIR/usr/share/applications/"
 cp "$ROOT/resources/crews.svg" "$APPDIR/crews.svg"
 cp "$ROOT/resources/crews.svg" "$APPDIR/usr/share/icons/hicolor/scalable/apps/"
-ln -sf crews.svg "$APPDIR/.DirIcon"
+# .DirIcon must be a PNG (thumbnailers use it)
+if command -v rsvg-convert >/dev/null; then
+  rsvg-convert -w 256 -h 256 "$ROOT/resources/crews.svg" -o "$APPDIR/.DirIcon"
+fi
 
 APPIMAGETOOL="${APPIMAGETOOL:-$ROOT/dist/appimagetool}"
 if [[ ! -x "$APPIMAGETOOL" ]]; then

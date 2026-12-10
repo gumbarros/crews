@@ -22,7 +22,7 @@ jobs:
     name: Test (Linux)
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Install system dependencies
         run: |
@@ -42,13 +42,13 @@ jobs:
     needs: test
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Install system dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            pkg-config libssl-dev libgtk-3-dev libwebkit2gtk-4.1-dev libxdo-dev
+            pkg-config libssl-dev libgtk-3-dev libwebkit2gtk-4.1-dev libxdo-dev librsvg2-bin
 
       - uses: dtolnay/rust-toolchain@nightly
       - uses: Swatinem/rust-cache@v2
@@ -59,7 +59,7 @@ jobs:
       - name: Build AppImage
         run: packaging/linux/build-appimage.sh
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: crews-linux-x86_64
           path: dist/*.AppImage
@@ -72,8 +72,11 @@ jobs:
     defaults:
       run:
         shell: pwsh
+    env:
+      # aws-lc-sys (via rustls) uses C11 atomics, which newer MSVC only enables with /std:c11
+      CFLAGS_x86_64_pc_windows_msvc: /std:c11
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: dtolnay/rust-toolchain@nightly
       - uses: Swatinem/rust-cache@v2
@@ -109,7 +112,7 @@ jobs:
             packaging/windows/crews.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: crews-windows-x64
           path: |
@@ -125,7 +128,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v5
         with:
           path: artifacts
           merge-multiple: true

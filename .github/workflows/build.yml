@@ -73,8 +73,8 @@ jobs:
       run:
         shell: pwsh
     env:
-      # aws-lc-sys (via rustls) uses C11 atomics, which newer MSVC only enables with /std:c11
-      CFLAGS_x86_64_pc_windows_msvc: /std:c11
+      # aws-lc-sys (via rustls) uses C11 atomics, which newer MSVC only enables with these flags
+      CFLAGS_x86_64_pc_windows_msvc: /std:c11 /experimental:c11atomics
     steps:
       - uses: actions/checkout@v5
 

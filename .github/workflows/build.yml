@@ -19,19 +19,39 @@ env:
 
 jobs:
   test:
-    name: Test (Linux)
-    runs-on: ubuntu-22.04
+    name: Test (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux
+            os: ubuntu-22.04
+          - name: macOS
+            os: macos-latest
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
 
+      # Fail a release early if the tag and Cargo.toml disagree (the packages are named after Cargo.toml)
+      - name: Check tag matches Cargo.toml version
+        if: startsWith(github.ref, 'refs/tags/v') && runner.os == 'Linux'
+        run: |
+          version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME doesn't match Cargo.toml version $version"
+            exit 1
+          fi
+
       - name: Install system dependencies
+        if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             pkg-config libssl-dev libgtk-3-dev libwebkit2gtk-4.1-dev libxdo-dev
 
-      # Cargo.toml uses the codegen-backend cargo feature, which needs nightly
-      - uses: dtolnay/rust-toolchain@nightly
+      # Installs the nightly pinned in rust-toolchain.toml (the codegen-backend cargo feature needs nightly)
+      - name: Install Rust
+        run: rustup toolchain install
       - uses: Swatinem/rust-cache@v2
 
       - name: Run tests
@@ -50,7 +70,8 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             pkg-config libssl-dev libgtk-3-dev libwebkit2gtk-4.1-dev libxdo-dev librsvg2-bin
 
-      - uses: dtolnay/rust-toolchain@nightly
+      - name: Install Rust
+        run: rustup toolchain install
       - uses: Swatinem/rust-cache@v2
 
       - name: Build release binaries
@@ -75,7 +96,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - uses: dtolnay/rust-toolchain@nightly
+      - name: Install Rust
+        run: rustup toolchain install
       - uses: Swatinem/rust-cache@v2
 
       - name: Build release binaries

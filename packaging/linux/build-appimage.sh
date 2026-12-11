@@ -1,6 +1,6 @@
 #!/bin/bash
 # Wraps the release binaries from target/release in dist/Crews-<version>-linux-x86_64.AppImage.
-# Run `cargo +nightly build --release --bin Crews --bin crews-login` first.
+# Run `cargo build --release --bin Crews --bin crews-login` first (rust-toolchain.toml picks the nightly).
 # The AppImage uses the system's GTK 3 and WebKitGTK 4.1 (needed by the sign-in window).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -26,11 +26,20 @@ if command -v rsvg-convert >/dev/null; then
   rsvg-convert -w 256 -h 256 "$ROOT/resources/crews.svg" -o "$APPDIR/.DirIcon"
 fi
 
-APPIMAGETOOL="${APPIMAGETOOL:-$ROOT/dist/appimagetool}"
+# A fixed appimagetool release, checked against its published SHA-256
+APPIMAGETOOL_VERSION=1.9.1
+case "$ARCH" in
+  x86_64) APPIMAGETOOL_SHA256=ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0 ;;
+  aarch64) APPIMAGETOOL_SHA256=f0837e7448a0c1e4e650a93bb3e85802546e60654ef287576f46c71c126a9158 ;;
+  *) echo "No pinned appimagetool for $ARCH" >&2; exit 1 ;;
+esac
+APPIMAGETOOL="${APPIMAGETOOL:-$ROOT/dist/appimagetool-$APPIMAGETOOL_VERSION}"
 if [[ ! -x "$APPIMAGETOOL" ]]; then
-  curl -fsSL -o "$APPIMAGETOOL" \
-    "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-$ARCH.AppImage"
-  chmod +x "$APPIMAGETOOL"
+  curl -fsSL -o "$APPIMAGETOOL.download" \
+    "https://github.com/AppImage/appimagetool/releases/download/$APPIMAGETOOL_VERSION/appimagetool-$ARCH.AppImage"
+  echo "$APPIMAGETOOL_SHA256  $APPIMAGETOOL.download" | sha256sum -c -
+  chmod +x "$APPIMAGETOOL.download"
+  mv "$APPIMAGETOOL.download" "$APPIMAGETOOL"
 fi
 
 # Extract-and-run so it works without FUSE (CI runners, containers)

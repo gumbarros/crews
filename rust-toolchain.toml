@@ -1,0 +1,5 @@
+# Cargo.toml uses the codegen-backend cargo feature, which needs nightly. Pinned so CI
+# doesn't break when a new nightly does; bump the date to move on.
+[toolchain]
+channel = "nightly-2026-10-28"
+profile = "minimal"

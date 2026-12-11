@@ -26,6 +26,7 @@ mod region;
 mod search;
 mod settings;
 mod shortcuts;
+mod token_store;
 use base64::Engine;
 use base64::prelude::BASE64_URL_SAFE_NO_PAD;
 use chrono::Utc;
@@ -1642,10 +1643,8 @@ impl Counter {
             fs::read_to_string(utils::get_resource_dir().join("emojis.json")).unwrap();
         let emojis: IndexMap<String, Emoji> = serde_json::from_str(&file_content).unwrap();
 
-        let access_tokens = Arc::new(RwLock::new(HashMap::new()));
-        if let Some(cached) = get_cache::<HashMap<String, AccessToken>>("access_tokens.json") {
-            *access_tokens.write().unwrap() = cached;
-        }
+        // With CREWS_KEYCHAIN=1, also moves a refresh token found in the cache into the keychain
+        let access_tokens = Arc::new(RwLock::new(token_store::store().load_all()));
         let teams = get_cache::<Vec<Team>>("teams.json").unwrap_or(Vec::new());
         let mut chats = get_cache::<Vec<Chat>>("chats.json").unwrap_or(Vec::new());
         let user_profiles =
@@ -2915,8 +2914,8 @@ impl Counter {
                 if self.page != Page::Login {
                     return Task::none();
                 }
-                let cached = get_cache::<HashMap<String, AccessToken>>("access_tokens.json")
-                    .and_then(|mut tokens| tokens.remove("refresh_token"))
+                let cached = token_store::store()
+                    .load_refresh_token()
                     .filter(|token| Some(token) != self.rejected_refresh_token.as_ref());
                 match cached {
                     Some(refresh_token) => self.update(Message::Authorized(refresh_token)),

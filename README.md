@@ -103,6 +103,18 @@ Run it from the repository root: `resources/` and `images/` are resolved relativ
 
 Signing in opens Microsoft's sign-in page in a separate window (the `crews-login` helper, built alongside the app). It can also be run by hand with `cargo +nightly run --bin crews-login`.
 
+### Where the sign-in is kept
+
+By default the sign-in is kept in `access_tokens.json` in the cache folder (`~/Library/Caches/local.crews` on macOS, `~/.cache/crews` on Linux), readable only by your user: the refresh token, which stays valid for weeks and gives access to your chats and files, and the access tokens made from it, which last about an hour.
+
+Set `CREWS_KEYCHAIN=1` to keep the refresh token in the OS credential store instead: the login keychain on macOS (item `local.crews`, account `refresh_token`) or the Secret Service on Linux (GNOME Keyring, KWallet, KeePassXC…). The access tokens stay in the file. For the app started from the Dock or Finder, set it with `launchctl setenv CREWS_KEYCHAIN 1` (until the next restart) before opening it.
+
+- On the first start with it on, a refresh token in `access_tokens.json` is moved into the credential store and removed from the file. `crews-login` keeps handing new tokens over through that file, and the app moves them the same way as soon as it reads them.
+- When the credential store can't be used (no Secret Service running, or access to the keychain denied), the refresh token stays in `access_tokens.json`.
+- Use the same setting for every Crews sharing the cache (the installed app and any builds from source): one with the keychain on takes the token out of the file, where one with it off looks for it, and that one then asks you to sign in. After turning it off, sign in again.
+- It is off by default because macOS ties a keychain item to the binary that created it. Crews is ad-hoc signed, so every new build (a new release, each `cargo` build) is asked once whether it may use the item, and waits until you answer: choose *Always Allow*.
+- To remove the stored token, delete the `local.crews` item in Keychain Access (or run `secret-tool clear service local.crews username refresh_token` on Linux).
+
 ### macOS
 
 `scripts/bundle-macos.sh` builds the release binaries and wraps them in `target/release/Crews.app`, with the app icon from `resources/macos/AppIcon.icns`. Pass `--install` to also copy it to `~/Applications`.

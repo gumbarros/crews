@@ -144,15 +144,18 @@ pub fn get_resource_dir() -> PathBuf {
 }
 
 // The env var wins; inside Crews.app the assets live in Contents/Resources next to the
-// binary; otherwise (dev runs) they're resolved relative to the working directory.
+// binary; in the Windows build they sit in folders next to Crews.exe; otherwise (dev runs)
+// they're resolved relative to the working directory.
 fn asset_dir(var: &str, name: &str) -> PathBuf {
 	if let Ok(dir) = env::var(var) {
 		return PathBuf::from(dir);
 	}
-	env::current_exe()
-		.ok()
-		.and_then(|exe| Some(exe.parent()?.parent()?.join("Resources").join(name)))
+	let exe_dir = env::current_exe().ok().and_then(|exe| Some(exe.parent()?.to_path_buf()));
+	exe_dir
+		.as_ref()
+		.and_then(|dir| Some(dir.parent()?.join("Resources").join(name)))
 		.filter(|dir| dir.is_dir())
+		.or_else(|| exe_dir.map(|dir| dir.join(name)).filter(|dir| cfg!(windows) && dir.is_dir()))
 		.unwrap_or_else(|| PathBuf::from(name))
 }
 

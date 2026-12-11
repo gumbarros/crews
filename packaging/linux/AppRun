@@ -1,0 +1,6 @@
+#!/bin/sh
+# Entry point of the AppImage: points Crews at the bundled assets and starts it.
+HERE="$(dirname "$(readlink -f "$0")")"
+export CREWS_RESOURCE_DIR="${CREWS_RESOURCE_DIR:-$HERE/usr/share/crews/resources}"
+export CREWS_IMAGE_DIR="${CREWS_IMAGE_DIR:-$HERE/usr/share/crews/images}"
+exec "$HERE/usr/bin/Crews" "$@"

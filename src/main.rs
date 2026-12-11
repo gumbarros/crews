@@ -24,9 +24,11 @@ mod notifications;
 mod org_boundary;
 mod parsing;
 mod posting;
+mod region;
 mod search;
 mod settings;
 mod shortcuts;
+mod token_store;
 use base64::Engine;
 use base64::prelude::BASE64_URL_SAFE_NO_PAD;
 use chrono::Utc;
@@ -46,7 +48,7 @@ use api::{
     AccessToken, Chat, Conversations, DriveFolder, File, Profile, Team, TeamConversations,
     authorize_image, authorize_merged_profile_picture, authorize_profile_picture,
     authorize_team_picture, channel_files_folder, consumption_horizon, conversations,
-    create_org_view_link, calendar_view, me, media_service_url, send_message,
+    create_org_view_link, calendar_view, learn_region, me, media_service_url, send_message,
     sharepoint_download_file, substrate_search, team_conversations, teams_me, upload_drive_file, upload_image, users,
 };
 use attachments::{DraftAttachments, DraftFile, FileDestination, Pasted};
@@ -603,7 +605,7 @@ fn init_tasks(
     if let Some(thread_id) = first_chat {
         let thread_id_clone = thread_id.clone();
         tasks.push(authed_task(
-            access_tokens,
+            Arc::clone(&access_tokens),
             "https://ic3.teams.office.com/.default",
             &tenant,
             move |token| async move {
@@ -613,7 +615,24 @@ fn init_tasks(
         ));
     }
 
-    Task::batch(tasks)
+    if region::is_known() {
+        return Task::batch(tasks);
+    }
+    // The first run (or one whose skype token is still cached from before Crews kept the region)
+    // asks which region the tenant is in, so the requests go to its services. Without an answer
+    // they go to emea's.
+    authed_task(
+        access_tokens,
+        "https://api.spaces.skype.com/Authorization.ReadWrite",
+        &tenant,
+        |token| async move {
+            if let Err(e) = learn_region(&token).await {
+                eprintln!("Failed to learn the tenant's region: {}", e);
+            }
+        },
+        Message::DoNothing,
+    )
+    .chain(Task::batch(tasks))
 }
 
 // Why an edit or delete didn't go through
@@ -1626,10 +1645,8 @@ impl Counter {
             fs::read_to_string(utils::get_resource_dir().join("emojis.json")).unwrap();
         let emojis: IndexMap<String, Emoji> = serde_json::from_str(&file_content).unwrap();
 
-        let access_tokens = Arc::new(RwLock::new(HashMap::new()));
-        if let Some(cached) = get_cache::<HashMap<String, AccessToken>>("access_tokens.json") {
-            *access_tokens.write().unwrap() = cached;
-        }
+        // With CREWS_KEYCHAIN=1, also moves a refresh token found in the cache into the keychain
+        let access_tokens = Arc::new(RwLock::new(token_store::store().load_all()));
         let teams = get_cache::<Vec<Team>>("teams.json").unwrap_or(Vec::new());
         let mut chats = get_cache::<Vec<Chat>>("chats.json").unwrap_or(Vec::new());
         let user_profiles =
@@ -2899,8 +2916,8 @@ impl Counter {
                 if self.page != Page::Login {
                     return Task::none();
                 }
-                let cached = get_cache::<HashMap<String, AccessToken>>("access_tokens.json")
-                    .and_then(|mut tokens| tokens.remove("refresh_token"))
+                let cached = token_store::store()
+                    .load_refresh_token()
                     .filter(|token| Some(token) != self.rejected_refresh_token.as_ref());
                 match cached {
                     Some(refresh_token) => self.update(Message::Authorized(refresh_token)),
@@ -4643,8 +4660,10 @@ impl Counter {
                 Task::none()
             }
             Message::CreatedGroupChat(draft_id, thread_link, message, attachments) => {
-                let chat_id =
-                    thread_link.replace("https://emea.ng.msg.teams.microsoft.com/v1/threads/", "");
+                // https://<region>.ng.msg.teams.microsoft.com/v1/threads/<id>, whatever the region
+                let chat_id = region::thread_id_from_link(&thread_link)
+                    .unwrap_or(&thread_link)
+                    .to_string();
 
                 self.chats
                     .iter_mut()

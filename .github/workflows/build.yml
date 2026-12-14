@@ -179,6 +179,16 @@ jobs:
           path: artifacts
           merge-multiple: true
 
+      # Release files go without the version (Crews-linux-x86_64.AppImage, …), so the README
+      # can link to releases/latest/download/<name> and the link always gets the newest build
+      - name: Drop the version from the file names
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          for file in artifacts/*; do
+            mv "$file" "${file/-$version-/-}"
+          done
+          ls artifacts
+
       - uses: softprops/action-gh-release@v2
         with:
           files: artifacts/*

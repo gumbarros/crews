@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <img alt="macOS and Linux" src="https://img.shields.io/badge/macOS%20%7C%20Linux-supported-2EC4B6">
+  <img alt="macOS, Linux and Windows" src="https://img.shields.io/badge/macOS%20%7C%20Linux%20%7C%20Windows-supported-2EC4B6">
   <img alt="License MPL-2.0" src="https://img.shields.io/badge/license-MPL--2.0-8892A6">
 </p>
 
-Crews is a native, lightweight, open-source desktop client for Microsoft Teams on macOS and Linux, written in Rust with [iced](https://iced.rs).
+Crews is a native, lightweight, open-source desktop client for Microsoft Teams on macOS, Linux and Windows, written in Rust with [iced](https://iced.rs).
 It's an unofficial alternative to the Teams app: the chat UI is drawn by the GPU instead of an Electron or web view, and it's keyboard-first, with a Slack-style <kbd>⌘K</kbd> quick switcher and a shortcut for every action.
 It only works with accounts that are part of an organization, such as school or work (Microsoft 365) accounts.
 
@@ -78,36 +78,47 @@ Crews keeps everything from outside your organization out: chats with people of 
 
 ## Install
 
-### macOS
+Download the file for your system from the [latest release](https://github.com/jnavb/crews/releases/latest):
 
-Download `Crews-<version>-macos-universal.zip` from the [latest release](https://github.com/jnavb/crews/releases/latest) (Apple silicon and Intel, macOS 12 or later), unzip it and move `Crews.app` to Applications.
+| System | Download | Notes |
+|---|---|---|
+| **macOS** 12 or later, Apple silicon and Intel | [Crews-macos-universal.zip](https://github.com/jnavb/crews/releases/latest/download/Crews-macos-universal.zip) | Unzip it and move `Crews.app` to Applications. |
+| **Linux** x86_64 | [Crews-linux-x86_64.AppImage](https://github.com/jnavb/crews/releases/latest/download/Crews-linux-x86_64.AppImage) | Make it executable (`chmod +x`) and run it. Needs GTK 3 and WebKitGTK 4.1 from the system, which most desktops already have (`libwebkit2gtk-4.1-0` on Debian and Ubuntu). |
+| **Windows** x64 (experimental) | [Installer](https://github.com/jnavb/crews/releases/latest/download/Crews-windows-x64-setup.exe) · [Portable zip](https://github.com/jnavb/crews/releases/latest/download/Crews-windows-x64-portable.zip) | The installer adds a Start menu shortcut; the zip runs from any folder. |
 
-The app isn't notarized by Apple, so the first launch is blocked. Allow it in System Settings › Privacy & Security › *Open Anyway*, or clear the quarantine flag once:
+None of the builds are signed by Apple or Microsoft, so the first launch shows a warning:
 
-```
-xattr -dr com.apple.quarantine /Applications/Crews.app
-```
+- **macOS** blocks the app. Allow it in System Settings › Privacy & Security › *Open Anyway*, or clear the quarantine flag once:
 
-### Linux
+  ```
+  xattr -dr com.apple.quarantine /Applications/Crews.app
+  ```
+- **Windows** SmartScreen may say it protected your PC: choose *More info* › *Run anyway*.
 
-There are no prebuilt Linux packages yet: build from source or with Nix, below.
+On Linux there's also a Nix package, see [Nix](#nix).
 
 ## Build and run
-Crews needs the nightly toolchain (`Cargo.toml` uses the `codegen-backend` feature).
+Crews needs a nightly toolchain (`Cargo.toml` uses the `codegen-backend` feature). `rust-toolchain.toml` pins it, so rustup installs and picks the right one by itself:
 
 ```
-cargo +nightly run
+cargo run
+```
+
+On Linux the sign-in window also needs the GTK and WebKitGTK headers. On Debian and Ubuntu:
+
+```
+sudo apt install pkg-config libssl-dev libgtk-3-dev libwebkit2gtk-4.1-dev libxdo-dev
 ```
 
 Run it from the repository root: `resources/` and `images/` are resolved relative to the working directory, unless `CREWS_RESOURCE_DIR` / `CREWS_IMAGE_DIR` point elsewhere.
 
-Signing in opens Microsoft's sign-in page in a separate window (the `crews-login` helper, built alongside the app). It can also be run by hand with `cargo +nightly run --bin crews-login`.
+Signing in opens Microsoft's sign-in page in a separate window (the `crews-login` helper, built alongside the app). It can also be run by hand with `cargo run --bin crews-login`.
 
 ### Where the sign-in is kept
 
-By default the sign-in is kept in `access_tokens.json` in the cache folder (`~/Library/Caches/local.crews` on macOS, `~/.cache/crews` on Linux), readable only by your user: the refresh token, which stays valid for weeks and gives access to your chats and files, and the access tokens made from it, which last about an hour.
+By default the sign-in is kept in `access_tokens.json` in the cache folder (`~/Library/Caches/local.crews` on macOS, `~/.cache/crews` on Linux, `%LOCALAPPDATA%\local\crews\cache` on Windows), readable only by your user: the refresh token, which stays valid for weeks and gives access to your chats and files, and the access tokens made from it, which last about an hour.
 
-Set `CREWS_KEYCHAIN=1` to keep the refresh token in the OS credential store instead: the login keychain on macOS (item `local.crews`, account `refresh_token`) or the Secret Service on Linux (GNOME Keyring, KWallet, KeePassXC…). The access tokens stay in the file. For the app started from the Dock or Finder, set it with `launchctl setenv CREWS_KEYCHAIN 1` (until the next restart) before opening it.
+Set `CREWS_KEYCHAIN=1` to keep the refresh token in the OS credential store instead: the login keychain on macOS (item `local.crews`, account `refresh_token`) or the Secret Service on Linux (GNOME Keyring, KWallet, KeePassXC…). It isn't available on Windows yet. The access tokens stay in the file. For the app started from the Dock or Finder, set it with `launchctl setenv CREWS_KEYCHAIN 1` (until the next restart) before opening it.
 
 - On the first start with it on, a refresh token in `access_tokens.json` is moved into the credential store and removed from the file. `crews-login` keeps handing new tokens over through that file, and the app moves them the same way as soon as it reads them.
 - When the credential store can't be used (no Secret Service running, or access to the keychain denied), the refresh token stays in `access_tokens.json`.
@@ -149,7 +160,7 @@ Without flakes, `import ./.` gives the same overlay.
 The `demo` feature builds Crews signed in to a made-up organization, with no account and no connection to Microsoft. It's for trying the app, working on the UI offline, and the screenshots above.
 
 ```
-cargo +nightly run --features demo
+cargo run --features demo
 ```
 
 The organization, its people, chats, channels and a meeting are described in `demo/org.json`; times there count back from launch, so it always looks current. The demo keeps its own cache and settings folders (`local.crews-demo`), emptied at every start, so it never touches a real account's. `demo/make_images.py` draws the avatars and pictures.
@@ -167,7 +178,6 @@ Crews is an unofficial client built on the APIs the Teams apps use, and it doesn
 - Crews uses icons from [Lucide](https://lucide.dev/). Lucide is licensed under the ISC license.
 - Crews bundles the [Inter](https://github.com/rsms/inter) typeface (renamed CrewsInter), licensed under the SIL Open Font License 1.1; see `resources/OFL.txt`.
 - Crews uses emoji keywords from [emojilib](https://github.com/muan/emojilib). Emojilib is licensed under the MIT license.
-- The ferris icon used is made by [Karen Rustad Tölva](https://rustacean.net/), dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 ## License
 

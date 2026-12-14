@@ -26,7 +26,7 @@ pub fn c_top_bar<'a>(theme: &'a Theme, show_search: bool, zoom: f32) -> Element<
                         .opacity(0.6_f32),
                     text("Search").size(13).color(theme.colors.demo_text),
                     space().width(Length::Fill),
-                    text("⌘K").size(12).color(theme.colors.demo_text),
+                    text(crate::shortcuts::label("⌘K")).size(12).color(theme.colors.demo_text),
                 ]
                 .spacing(8)
                 .align_y(Alignment::Center),

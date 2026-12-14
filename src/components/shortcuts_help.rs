@@ -1,4 +1,4 @@
-use crate::shortcuts::SHORTCUTS_HELP;
+use crate::shortcuts::{SHORTCUTS_HELP, label};
 use crate::widgets::click_area::click_area;
 use crate::{Message, style::Theme};
 use iced::{
@@ -15,8 +15,10 @@ pub fn c_shortcuts_help<'a>(theme: &'a Theme) -> Element<'a, Message> {
         for (keys, description) in *shortcuts {
             section = section.push(
                 row![
-                    container(text(*keys).color(theme.colors.demo_text)).width(90),
-                    text(*description),
+                    // Ctrl+Alt+Shift+C needs more room than ⌘⌥⇧C
+                    container(text(label(keys)).color(theme.colors.demo_text))
+                        .width(if cfg!(target_os = "macos") { 90 } else { 170 }),
+                    text(label(description)),
                 ]
                 .align_y(Alignment::Center),
             );

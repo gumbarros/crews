@@ -62,7 +62,7 @@ Crews keeps everything from outside your organization out: chats with people of 
 
 <img src="docs/readme/shortcuts.png" alt="The keyboard shortcuts overlay">
 
-**Keyboard first**<br>Navigation, formatting and every action have shortcuts. <kbd>⌘/</kbd> lists them.
+**Keyboard first**<br>Navigation, formatting and every action have shortcuts. <kbd>⌘/</kbd> lists them. On Linux and Windows, <kbd>⌘</kbd> is <kbd>Ctrl</kbd> and <kbd>⌥</kbd> is <kbd>Alt</kbd>, and the app shows them that way.
 
 </td>
 </tr>

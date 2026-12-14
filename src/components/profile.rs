@@ -77,7 +77,7 @@ pub fn c_profile<'a>(
                             style::icon(theme, "settings.svg").width(16).height(16),
                             text("Settings"),
                             space().width(16),
-                            text("⌘,").color(theme.colors.demo_text)
+                            text(crate::shortcuts::label("⌘,")).color(theme.colors.demo_text)
                         ]
                         .align_y(Vertical::Center)
                         .spacing(8)

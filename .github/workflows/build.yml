@@ -10,6 +10,9 @@ on:
 permissions:
   contents: read
 
+# Packages are built for pull requests, v* tags and manual runs. A push to main only runs the
+# tests: its packages were already built for the pull request, and macOS runners are scarce,
+# so building them again on main made the tag's release wait behind them.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -60,6 +63,7 @@ jobs:
   linux:
     name: Linux AppImage
     needs: test
+    if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/main') }}
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v5
@@ -89,6 +93,7 @@ jobs:
   windows:
     name: Windows
     needs: test
+    if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/main') }}
     runs-on: windows-latest
     defaults:
       run:
@@ -142,6 +147,7 @@ jobs:
   macos:
     name: macOS app
     needs: test
+    if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/main') }}
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v5

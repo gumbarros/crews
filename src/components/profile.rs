@@ -1,21 +1,55 @@
 use std::collections::HashMap;
 
 use iced::alignment::Vertical;
+use crate::widgets::circle::circle;
 use crate::widgets::click_area::click_area;
-use iced::widget::{column, container, row, space, text};
-use iced::{Border, Element, Font, Padding, border, font};
+use iced::widget::{Column, column, container, row, space, text};
+use iced::{Border, Color, Element, Font, Padding, border, font};
 
 use crate::Message;
 use crate::api::Profile;
 use crate::components::cached_image::c_cached_image;
-use crate::components::picture_and_status::c_picture_and_status;
+use crate::components::picture_and_status::{c_picture_and_status, c_presence_dot, presence_label};
+use crate::my_status::Choice;
 use crate::websockets::Presence;
 use crate::style;
+
+fn choice_color(theme: &style::Theme, choice: Choice) -> Option<Color> {
+    match choice {
+        Choice::Available => Some(theme.colors.status_available),
+        Choice::Busy | Choice::DoNotDisturb => Some(theme.colors.status_busy),
+        Choice::BeRightBack | Choice::Away => Some(theme.colors.status_away),
+        Choice::Offline => Some(theme.colors.status_offline),
+        Choice::Reset => None,
+    }
+}
+
+// The choices under the status row while it's open
+fn c_status_choices<'a>(theme: &'a style::Theme) -> Element<'a, Message> {
+    let mut choices = Column::new().spacing(2).padding(Padding::from([2, 4]));
+    for choice in Choice::ALL {
+        let dot: Element<'a, Message> = match choice_color(theme, choice) {
+            Some(color) => circle(4.5, color).into(),
+            None => space().width(9).into(),
+        };
+        choices = choices.push(
+            click_area(
+                container(row![dot, text(choice.label())].spacing(8).align_y(Vertical::Center))
+                    .padding(Padding::from([3, 4]))
+                    .width(148),
+            )
+            .on_press(Message::SetStatus(choice))
+            .interaction(iced::mouse::Interaction::Pointer),
+        );
+    }
+    choices.into()
+}
 
 pub fn c_profile<'a>(
     theme: &'a style::Theme,
     me: &Profile,
     user_presences: &'a HashMap<String, Presence>,
+    show_status_menu: bool,
 ) -> Element<'a, Message> {
     let identifier = me.id.clone().replace(":", "");
 
@@ -31,7 +65,8 @@ pub fn c_profile<'a>(
         4.0,
     );
 
-    let presence = user_presences.get(&me.id);
+    // Presences are keyed by MRI
+    let presence = user_presences.get(&format!("8:orgid:{}", me.id));
 
     click_area(
         container(
@@ -51,26 +86,34 @@ pub fn c_profile<'a>(
                 .align_y(Vertical::Center)
                 .spacing(6),
                 container(
-                    container(
-                        row![
-                            text("Offline"),
-                            style::icon(theme, "chevron-right.svg")
-                                .width(19)
-                                .height(19)
-                        ]
-                        .align_y(Vertical::Center)
-                        .width(140)
+                    click_area(
+                        container(
+                            row![
+                                c_presence_dot(theme, presence),
+                                text(presence_label(presence)),
+                                space().width(iced::Length::Fill),
+                                style::icon(theme, "chevron-right.svg")
+                                    .width(19)
+                                    .height(19)
+                            ]
+                            .spacing(8)
+                            .align_y(Vertical::Center)
+                            .width(148)
+                        )
+                        .padding(5)
+                        .style(move |_| {
+                            container::Style {
+                                background: Some(theme.colors.background_button.into()),
+                                border: border::rounded(4.0),
+                                ..Default::default()
+                            }
+                        })
                     )
-                    .padding(5)
-                    .style(move |_| {
-                        container::Style {
-                            background: Some(theme.colors.background_button.into()),
-                            border: border::rounded(4.0),
-                            ..Default::default()
-                        }
-                    })
+                    .on_press(Message::ToggleStatusMenu)
+                    .interaction(iced::mouse::Interaction::Pointer)
                 )
                 .padding(4),
+                if show_status_menu { c_status_choices(theme) } else { space().into() },
                 click_area(
                     container(
                         row![
@@ -106,5 +149,9 @@ pub fn c_profile<'a>(
         }),
     )
     .interaction(iced::mouse::Interaction::Idle)
+    // A click outside closes the menu (main.rs); these tell it which clicks are inside, so the
+    // status row and its choices can be clicked
+    .on_enter(Message::EnterProfile)
+    .on_exit(Message::ExitProfile)
     .into()
 }

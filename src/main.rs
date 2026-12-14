@@ -10,6 +10,7 @@ mod calendar;
 mod completion;
 mod draft;
 mod message_edit;
+mod my_status;
 mod emoji_usage;
 use draft::{Draft, DraftReply, DraftText, Outgoing, SpanKind};
 mod cards;
@@ -226,6 +227,7 @@ struct Counter {
     is_in_centered_overlay: bool,
     show_more_options: bool,
     show_profile: bool,
+    show_status_menu: bool, // The status choices, inside the profile menu
     just_opened_overlay: bool,
     more_menu_message_id: Option<String>,
     is_in_more_options: bool,
@@ -333,6 +335,9 @@ pub enum Message {
     RemoveSubject,
     ToggleShowMoreOptions(String),
     ToggleShowProfile,
+    ToggleStatusMenu,
+    SetStatus(my_status::Choice),
+    StatusSet(Result<(), String>),
     ToggleSettings,
     SetAppearance(Appearance),
     PickTheme(style::ThemeName),
@@ -1731,6 +1736,7 @@ impl Counter {
             activities: Vec::new(),
             show_more_options: false,
             show_profile: false,
+            show_status_menu: false,
             just_opened_overlay: false,
             more_menu_message_id: None,
             is_in_more_options: false,
@@ -1824,6 +1830,7 @@ impl Counter {
                     &self.me,
                     &self.user_presences,
                     &self.show_profile,
+                    self.show_status_menu,
                     &(self.window_width, self.window_height),
                     &self.last_team_channels,
                     self.show_shortcut_numbers,
@@ -4149,7 +4156,40 @@ impl Counter {
 
                 self.just_opened_overlay = true;
                 self.show_profile = !self.show_profile;
+                self.show_status_menu = false;
 
+                Task::none()
+            }
+            Message::ToggleStatusMenu => {
+                self.show_status_menu = !self.show_status_menu;
+                Task::none()
+            }
+            Message::SetStatus(choice) => {
+                self.show_status_menu = false;
+                self.show_profile = false;
+                // Shown right away. The websocket then sends the status Teams settled on, which is
+                // also what a reset shows
+                if let Some(availability) = choice.availability() {
+                    let mri = format!("8:orgid:{}", self.me.id);
+                    let presence = self.user_presences.entry(mri.clone()).or_insert_with(|| Presence {
+                        mri,
+                        ..Default::default()
+                    });
+                    presence.presence.availability = Some(availability.to_string());
+                    presence.presence.activity = Some(availability.to_string());
+                }
+                authed_task(
+                    self.access_tokens.clone(),
+                    "https://presence.teams.microsoft.com/.default",
+                    &self.tenant,
+                    move |token| async move { api::set_status(&token, choice).await },
+                    Message::StatusSet,
+                )
+            }
+            Message::StatusSet(result) => {
+                if let Err(e) = result {
+                    eprintln!("Failed to set the status: {}", e);
+                }
                 Task::none()
             }
             Message::EnterProfile => {

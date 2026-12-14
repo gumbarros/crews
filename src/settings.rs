@@ -13,7 +13,7 @@ const SETTINGS_CACHE_FILE: &str = "settings.json";
 pub enum Appearance {
     Dark,
     Light,
-    System, // Follows macOS
+    System, // Follows the system's light or dark appearance
 }
 
 // Another organization whose people count as colleagues, like the rest of a corporate group
@@ -91,12 +91,18 @@ impl Settings {
     }
 }
 
-// iced pins the window's appearance to the app's theme, so the window never sees macOS change and
-// iced's own theme_changes() stays quiet. Asks macOS instead.
+// iced pins the window's appearance to the app's theme, so the window never sees the system change
+// and iced's own theme_changes() stays quiet. Asks the system instead, every minute and when the
+// window gets focus. Dark when it can't tell.
+#[cfg(not(target_os = "macos"))]
 pub fn system_is_dark() -> bool {
-    if !cfg!(target_os = "macos") {
-        return true;
-    }
+    // The freedesktop appearance setting (GNOME, KDE, COSMIC…) on Linux, the apps theme in the
+    // registry on Windows
+    !matches!(dark_light::detect(), Ok(dark_light::Mode::Light))
+}
+
+#[cfg(target_os = "macos")]
+pub fn system_is_dark() -> bool {
     match std::process::Command::new("defaults")
         .args(["read", "-g", "AppleInterfaceStyle"])
         .output()

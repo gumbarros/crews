@@ -21,7 +21,7 @@ pub fn c_settings<'a>(
     zoom: f32,
 ) -> Element<'a, Message> {
     let appearance = row(
-        [(Appearance::Dark, "Dark"), (Appearance::Light, "Light"), (Appearance::System, "Match macOS")].map(
+        [(Appearance::Dark, "Dark"), (Appearance::Light, "Light"), (Appearance::System, if cfg!(target_os = "macos") { "Match macOS" } else { "Match system" })].map(
             |(appearance, label)| {
                 button(theme, text(label), settings.appearance == appearance, Message::SetAppearance(appearance))
             },

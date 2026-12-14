@@ -8,14 +8,14 @@
 </p>
 
 Crews is a native, lightweight, open-source desktop client for Microsoft Teams on macOS, Linux and Windows, written in Rust with [iced](https://iced.rs).
-It's an unofficial alternative to the Teams app: the chat UI is drawn by the GPU instead of an Electron or web view, and it's keyboard-first, with a Slack-style <kbd>⌘K</kbd> quick switcher and a shortcut for every action.
+It's an unofficial alternative to the Teams app: the chat UI is drawn by the GPU instead of an Electron or web view, and it's keyboard-first, with a Slack-style quick switcher and a shortcut for every action.
 It only works with accounts that are part of an organization, such as school or work (Microsoft 365) accounts.
 
 **Light on memory:** after browsing a handful of chats and channels, Crews used about 110 MB, while the Teams app used about 1.2 GB across 14 processes. Both were measured on the same Apple silicon Mac by memory footprint, as Activity Monitor reports it; Crews ran in [demo mode](#demo-mode), Teams with a real account.
 
 **Features:** 1:1 and group chats · teams, channels and threads · replies, mentions and reactions · images and code blocks · Adaptive Cards from bots (GitHub, Jira…) · activity feed · notifications · eight themes.
 
-Crews keeps everything from outside your organization out: chats with people of other tenants, guests from elsewhere, and shared channels hosted by others. If other organizations count as colleagues, like the rest of a corporate group, add their domains in Settings (⌘,) › Organization.
+Crews keeps everything from outside your organization out: chats with people of other tenants, guests from elsewhere, and shared channels hosted by others. If other organizations count as colleagues, like the rest of a corporate group, add their domains in Settings › Organization.
 
 <table>
 <tr>
@@ -30,7 +30,7 @@ Crews keeps everything from outside your organization out: chats with people of 
 
 <img src="docs/readme/quick-switcher.png" alt="The quick switcher open over a chat, listing chats and channels that match “re”">
 
-**Everything is a keystroke away**<br><kbd>⌘K</kbd> jumps to any chat, channel or person. Give the ones you use most a short alias.
+**Everything is a keystroke away**<br>The quick switcher jumps to any chat, channel or person. Give the ones you use most a short alias.
 
 </td>
 </tr>
@@ -62,7 +62,7 @@ Crews keeps everything from outside your organization out: chats with people of 
 
 <img src="docs/readme/shortcuts.png" alt="The keyboard shortcuts overlay">
 
-**Keyboard first**<br>Navigation, formatting and every action have shortcuts. <kbd>⌘/</kbd> lists them. On Linux and Windows, <kbd>⌘</kbd> is <kbd>Ctrl</kbd> and <kbd>⌥</kbd> is <kbd>Alt</kbd>, and the app shows them that way.
+**Keyboard first**<br>Navigation, formatting and every action have a shortcut, labeled with the keys of the system you're on, and one shortcut opens the full list.
 
 </td>
 </tr>

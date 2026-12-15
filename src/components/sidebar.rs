@@ -93,7 +93,7 @@ pub fn c_sidebar<'a>(
             4.0,
         );
         // Cmd+1 to Cmd+9 open the first nine teams
-        let shortcut = (index < 9).then(|| format!("⌘{}", index + 1));
+        let shortcut = (index < 9).then(|| crate::shortcuts::label(&format!("⌘{}", index + 1)).into_owned());
         let picture: Element<'a, Message> = match &shortcut {
             Some(shortcut) if show_shortcut_numbers => {
                 stack![picture, c_shortcut_number(theme, index + 1, 36.0)].into()
@@ -201,7 +201,7 @@ pub fn c_sidebar<'a>(
                                 .interaction(iced::mouse::Interaction::Pointer)
                             ),
                             container(
-                                row![text("Chats"), text("⌘0").color(theme.colors.demo_text)]
+                                row![text("Chats"), text(crate::shortcuts::label("⌘0")).color(theme.colors.demo_text)]
                                     .spacing(8)
                             )
                                 .style(|_| container::Style {
@@ -243,7 +243,7 @@ pub fn c_sidebar<'a>(
                             container(
                                 row![
                                     text("Activity"),
-                                    text("⌘⇧M").color(theme.colors.demo_text)
+                                    text(crate::shortcuts::label("⌘⇧M")).color(theme.colors.demo_text)
                                 ]
                                 .spacing(8)
                             )

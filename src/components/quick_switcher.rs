@@ -380,7 +380,7 @@ pub fn c_palette<'a>(
                     right: 8.0
                 }),
                 list,
-                container(text(hint).size(12).color(theme.colors.demo_text)).padding(Padding {
+                container(text(crate::shortcuts::label(&hint).into_owned()).size(12).color(theme.colors.demo_text)).padding(Padding {
                     top: 0.0,
                     bottom: 8.0,
                     left: 14.0,

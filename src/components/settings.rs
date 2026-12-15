@@ -61,14 +61,18 @@ pub fn c_settings<'a>(
         container(text(format!("{}%", (zoom * 100.0).round()))).width(52).center_x(52),
         button(theme, text("+"), false, Message::Shortcut(Shortcut::ZoomIn)),
         space().width(10),
-        text("⌘- / ⌘+").size(13).color(theme.colors.demo_text),
+        text(crate::shortcuts::label("⌘- / ⌘+")).size(13).color(theme.colors.demo_text),
     ]
     .align_y(Vertical::Center);
 
     let on = settings.notifications;
     let previews = settings.notification_previews;
     let status = match permission {
-        Permission::Unbundled => text("Only the installed Crews.app can show notifications.").into(),
+        Permission::Unbundled if cfg!(target_os = "macos") => {
+            text("Only the installed Crews.app can show notifications.").into()
+        }
+        // Notifications are only posted on macOS so far (notifications.rs)
+        Permission::Unbundled => text("Notifications aren't available on Linux and Windows yet.").into(),
         Permission::Denied if on => click_area(
             text("macOS blocks them. Allow Crews in System Settings › Notifications.").color(theme.colors.text_link),
         )
@@ -138,7 +142,7 @@ pub fn c_settings<'a>(
         section(theme, "Zoom", zoom),
         section(theme, "Notifications", notifications),
         section(theme, "Organization", organization),
-        text("Saved on this Mac, and picked up by your other open Crews windows.")
+        text("Saved on this computer, and picked up by your other open Crews windows.")
             .size(12)
             .color(theme.colors.demo_text),
     ]

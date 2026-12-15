@@ -43,7 +43,7 @@ pub fn c_tooltip_shortcut<'a>(
     keys: &'a str,
 ) -> Element<'a, Message> {
     container(
-        row![text(message), text(keys).color(theme.colors.demo_text)]
+        row![text(message), text(crate::shortcuts::label(keys)).color(theme.colors.demo_text)]
             .spacing(8)
             .align_y(Alignment::Center),
     )

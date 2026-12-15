@@ -1,6 +1,8 @@
 // Slack-style keyboard shortcuts. App-wide ones are handled in the keyboard event handler, the
 // composer ones in the message area's key binding, which lets the app-wide ones through.
 
+use std::borrow::Cow;
+
 use iced::keyboard::key::{Code, Named, Physical};
 use iced::keyboard::{Key, Modifiers};
 
@@ -32,6 +34,40 @@ pub enum Shortcut {
 
 // Browser-style zoom levels the Cmd+ / Cmd- shortcuts step through
 pub const ZOOM_LEVELS: &[f32] = &[0.67, 0.75, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0];
+
+// Shortcuts are written the macOS way (⌘⇧F) everywhere they're shown, and go through label()
+// first: on Linux and Windows, where Modifiers::command() is Ctrl, that spells them Ctrl+Shift+F.
+pub fn label(mac: &str) -> Cow<'_, str> {
+    if cfg!(target_os = "macos") || !mac.contains(['⌘', '⌃', '⌥', '⇧', '↵', '⌫']) {
+        return Cow::Borrowed(mac);
+    }
+
+    let mut out = String::new();
+    // In the order Linux and Windows write them: Ctrl+Alt+Shift+
+    let mut held = [false; 3];
+    for c in mac.chars() {
+        match c {
+            '⌘' | '⌃' => held[0] = true,
+            '⌥' => held[1] = true,
+            '⇧' => held[2] = true,
+            _ => {
+                for (name, on) in ["Ctrl", "Alt", "Shift"].into_iter().zip(held) {
+                    if on {
+                        out.push_str(name);
+                        out.push('+');
+                    }
+                }
+                held = [false; 3];
+                match c {
+                    '↵' => out.push_str("Enter"),
+                    '⌫' => out.push_str("Backspace"),
+                    _ => out.push(c),
+                }
+            }
+        }
+    }
+    Cow::Owned(out)
+}
 
 // Shown in the Cmd+/ overlay, grouped by section
 pub const SHORTCUTS_HELP: &[(&str, &[(&str, &str)])] = &[
@@ -186,6 +222,28 @@ fn latin(key: &Key, physical_key: Physical) -> Option<char> {
 mod tests {
     use super::*;
     use iced::keyboard::key::NativeCode;
+
+    #[test]
+    #[cfg(not(target_os = "macos"))]
+    fn labels_spell_out_modifiers_off_macos() {
+        assert_eq!(label("⌘K"), "Ctrl+K");
+        assert_eq!(label("⌘⇧F"), "Ctrl+Shift+F");
+        assert_eq!(label("⌘⌥⇧C"), "Ctrl+Alt+Shift+C");
+        assert_eq!(label("⌥⇧↑ / ⌥⇧↓"), "Alt+Shift+↑ / Alt+Shift+↓");
+        assert_eq!(label("⌘[ / ⌘]"), "Ctrl+[ / Ctrl+]");
+        assert_eq!(label("⌘1 … ⌘9"), "Ctrl+1 … Ctrl+9");
+        assert_eq!(label("⇧↵"), "Shift+Enter");
+        assert_eq!(label("In ⌘K: set an alias"), "In Ctrl+K: set an alias");
+        assert_eq!(label("↑↓ navigate · ↵ open · esc close"), "↑↓ navigate · Enter open · esc close");
+        assert_eq!(label(" · ⌫ remove filter"), " · Backspace remove filter");
+        assert!(matches!(label("esc close"), Cow::Borrowed(_)));
+    }
+
+    #[test]
+    #[cfg(target_os = "macos")]
+    fn labels_keep_the_symbols_on_macos() {
+        assert_eq!(label("⌘⌥⇧C"), "⌘⌥⇧C");
+    }
 
     fn press(c: &str, code: Code) -> (Key, Physical) {
         (Key::Character(c.into()), Physical::Code(code))

@@ -64,6 +64,7 @@ pub fn c_sidebar<'a>(
     me: &Profile,
     user_presences: &'a HashMap<String, Presence>,
     show_profile: &'a bool,
+    show_status_menu: bool,
     window_size: &(f32, f32),
     last_team_channels: &HashMap<String, String>,
     show_shortcut_numbers: bool,
@@ -291,7 +292,7 @@ pub fn c_sidebar<'a>(
                     if *show_profile {
                         anchored_overlay(
                             content,
-                            c_profile(theme, me, user_presences),
+                            c_profile(theme, me, user_presences, show_status_menu),
                             crate::widgets::anchored_overlay::Position::Top,
                             (-2.0, -1.0),
                             false,

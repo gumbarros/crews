@@ -1951,6 +1951,42 @@ pub async fn download_giphy(url: &str) -> Result<Bytes, Box<dyn std::error::Erro
     Ok(Bytes::from(bytes))
 }
 
+// Api: Unified presence
+// Scope: https://presence.teams.microsoft.com/.default
+// Sets the status picked in the profile menu, as Teams web does. The global presence host serves
+// every region. Teams keeps it for a week unless desiredExpirationTime says sooner.
+pub async fn set_status(token: &AccessToken, choice: crate::my_status::Choice) -> std::result::Result<(), String> {
+    let url = "https://presence.teams.microsoft.com/v1/me/forceavailability/";
+    if LOG_REQUESTS {
+        println!("Log: PUT {}", url);
+    }
+    let body = match choice.availability() {
+        Some(availability) => json!({ "availability": availability }),
+        // DELETE on the same URL is what clearing it would be, but the service refuses it with
+        // 401 (substatus 40102) for this token. A status that expires in a few seconds clears it
+        // just the same: past it, Teams goes back to the status it works out itself.
+        None => json!({
+            "availability": "Available",
+            "desiredExpirationTime": (chrono::Utc::now() + chrono::Duration::seconds(5))
+                .to_rfc3339_opts(chrono::SecondsFormat::Secs, true),
+        }),
+    };
+
+    let res = CLIENT
+        .put(url)
+        .bearer_auth(&token.value)
+        .header("x-ms-client-version", TEAMS_CLIENT_VERSION)
+        .json(&body)
+        .send()
+        .await
+        .map_err(|e| e.to_string())?;
+    if res.status().is_success() {
+        Ok(())
+    } else {
+        Err(format!("Status code: {}, Response body: {}", res.status(), res.text().await.unwrap_or_default()))
+    }
+}
+
 pub const SEARCH_SCOPE: &str = "https://substrate.office.com/search/.default";
 
 // Teams asked to wait this long before searching again

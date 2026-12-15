@@ -240,3 +240,9 @@ pub async fn create_org_view_link(_token: &AccessToken, _drive_id: &str, _item_i
 pub async fn channel_files_folder(_token: &AccessToken, _group_id: &str, _channel_id: &str) -> Result<DriveFolder> {
     unavailable("Channel files")
 }
+
+// The status picked in the profile menu stays on this machine: the websocket of the demo doesn't
+// echo it back, so main.rs shows it right away either way
+pub async fn set_status(_token: &AccessToken, _choice: crate::my_status::Choice) -> std::result::Result<(), String> {
+    Ok(())
+}

@@ -193,6 +193,11 @@ fn status_label(info: &PresenceInfo) -> &'static str {
         .unwrap_or("Status unknown")
 }
 
+// The status as the profile menu writes it
+pub fn presence_label(presence: Option<&Presence>) -> &'static str {
+    presence.map_or("Status unknown", |presence| status_label(&presence.presence))
+}
+
 // "Last seen" as Teams writes it: minutes and hours for today, otherwise the day and time
 fn last_seen(time: DateTime<Utc>, now: DateTime<Utc>) -> String {
     let minutes = (now - time).num_minutes();
